@@ -12,7 +12,6 @@ set(SAT_SOURCE
         src/algorithms/DPLL.h
         src/algorithms/CDCL.cpp
         src/algorithms/CDCL.h
-        src/algorithms/template_algo.h
         src/algorithms/utils.h
 )
 set(SAT_LIBRARIES_DIR

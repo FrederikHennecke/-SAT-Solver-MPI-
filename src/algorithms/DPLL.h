@@ -7,7 +7,8 @@
 
 #include "utils.h"
 
-bool solve(CNF cnf);
-
+namespace dpll {
+    bool solve(CNF cnf);
+}
 
 #endif //SATMPI_DPLL_H

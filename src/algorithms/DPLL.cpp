@@ -3,7 +3,8 @@
 //
 
 #include "DPLL.h"
-
-bool solve(int n, int m, int **arr) {
-    return false;
+namespace dpll {
+    bool solve(CNF cnf) {
+        return false;
+    }
 }

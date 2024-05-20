@@ -3,7 +3,8 @@
 //
 
 #include "CDCL.h"
-
-bool solve(CNF cnf){
-    return true;
+namespace cdcl {
+    bool solve(CNF cnf) {
+        return true;
+    }
 }

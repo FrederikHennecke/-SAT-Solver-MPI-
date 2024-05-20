@@ -6,8 +6,8 @@
 #define SATMPI_CDCL_H
 
 #include "utils.h"
-
-bool solve(CNF cnf);
-
+namespace cdcl {
+    bool solve(CNF cnf);
+}
 
 #endif //SATMPI_CDCL_H
