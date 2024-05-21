@@ -53,7 +53,7 @@ FetchContent_MakeAvailable(cxxopts)
 add_executable(${SAT_PROJECT_NAME} ${SAT_SOURCE})
 
 # find_package(MPI REQUIRED)
-find_package(OpenMP REQUIRED)
+# find_package(OpenMP REQUIRED)
 
 foreach(LIBRARY ${SAT_LIBRARIES})
     add_subdirectory("${SAT_LIBRARIES_DIR}/${LIBRARY}")
