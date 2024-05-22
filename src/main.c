@@ -46,12 +46,7 @@ int main(int argc, char* argv[]){
 		fgets(fline, 64, fp);
 		i = 0;
 		for(int l = 0; l < numl; l++){
-			if((formula[c][l] = atoi((fline + i))) == 0 && l < numl){
-				for(int n = l; n < numl; n++){
-					formula[c][n] = 0;
-				}
-				l = numl;
-			}
+			formula[c][l] = atoi(fline + i);
 			while(!isspace(fline[i]))
 				i++;
 			i++;
@@ -76,7 +71,6 @@ int main(int argc, char* argv[]){
 			i++;
 		}
 	}
-	
 	
 	fclose(fp);
 	return 0;
