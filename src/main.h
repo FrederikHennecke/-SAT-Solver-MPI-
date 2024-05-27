@@ -5,10 +5,9 @@
 #ifndef SAT_SOLVER_MPI_MAIN_H
 #define SAT_SOLVER_MPI_MAIN_H
 
+#include <string>
+#include "algorithms/utils.h"
 
-class main {
-
-};
-
+int main(int argc, char** argv);
 
 #endif //SAT_SOLVER_MPI_MAIN_H

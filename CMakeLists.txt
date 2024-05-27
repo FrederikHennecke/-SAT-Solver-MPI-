@@ -13,6 +13,13 @@ set(SAT_SOURCE
         src/algorithms/CDCL.cpp
         src/algorithms/CDCL.h
         src/algorithms/utils.h
+        test/unitTest.cpp
+        test/unitTest.h
+        test/unitTest.h
+        test/unitTest.h
+        src/algorithms/utils.cpp
+        src/algorithms/bruteforce.cpp
+        src/algorithms/bruteforce.h
 )
 set(SAT_LIBRARIES_DIR
         libs
@@ -38,7 +45,6 @@ FetchContent_Declare(
 # For Windows: Prevent overriding the parent project's compiler/linker settings
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
-enable_testing()
 
 FetchContent_Declare(
         cxxopts
@@ -63,4 +69,52 @@ target_link_libraries(${SAT_PROJECT_NAME}  cxxopts::cxxopts)
 
 if (NOT (TARGET gtest AND TARGET gtest_main))
     message(FATAL_ERROR "gtest and gtest_main targets NOT found")
+endif()
+
+
+if(1)
+    include (CTest)
+    enable_testing()
+
+    macro(m_add_test TESTNAME)
+        add_executable(${TESTNAME} ${ARGN})
+        target_link_libraries(${TESTNAME} GTest::gtest_main GTest::gmock)
+    endmacro()
+
+    macro(m_add_test_with_libs TESTNAME)
+        set(flags)
+        set(args)
+        set(listArgs SOURCES LIBRARIES)
+
+        cmake_parse_arguments(arg "${flags}" "${args}" "${listArgs}" ${ARGN})
+
+        add_executable(${TESTNAME} ${arg_SOURCES})
+        target_link_libraries(${TESTNAME} PUBLIC GTest::gtest_main GTest::gmock ${arg_LIBRARIES})
+    endmacro()
+
+    m_add_test(unitTest test/unitTest.cpp)
+    m_add_test_with_libs(
+            test_with_libs
+            SOURCES
+                src/algorithms/CDCL.cpp
+                src/algorithms/DPLL.cpp
+                src/algorithms/bruteforce.cpp
+                src/algorithms/utils.cpp
+                test/unitTest.cpp
+            LIBRARIES
+                #OpenMP::OpenMP_CXX
+    )
+    m_add_test(
+            test_without_libs
+            src/algorithms/CDCL.cpp
+            src/algorithms/DPLL.cpp
+            src/algorithms/bruteforce.cpp
+            src/algorithms/utils.cpp
+            test/unitTest.cpp
+    )
+    add_custom_target(
+            test_memcheck
+            COMMAND ${CMAKE_CTEST_COMMAND} --force-new-ctest-process --test-action memcheck
+            COMMAND ${CMAKE_COMMAND} -E cat "${CMAKE_BINARY_DIR}/Testing/Temporary/MemoryChecker.*.log"
+            WORKING_DIRECTORY "${CMAKE_BINARY_DIR}")
 endif()

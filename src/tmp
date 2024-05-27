@@ -4,6 +4,7 @@
 #include<string.h>
 #include"algorithms.h"
 
+
 /*
  *Author: Pascal Brockmann
  *Date: 22.05.2024
@@ -75,3 +76,4 @@ int main(int argc, char* argv[]){
 	fclose(fp);
 	return 0;
 }
+

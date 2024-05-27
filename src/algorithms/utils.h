@@ -6,11 +6,17 @@
 #define SATMPI_UTILS_H
 
 #pragma once
+
+#include <cstddef>
+#include <string>
+
 struct CNF{
-    int n;
-    int m;
-    int** arr;
+    std::size_t n;
+    std::size_t m;
+    int* arr;
 };
+
+void readInput(CNF cnf, const std::string& filename);
 
 
 #endif //SATMPI_UTILS_H
