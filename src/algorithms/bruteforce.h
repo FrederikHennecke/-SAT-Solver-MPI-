@@ -5,9 +5,16 @@
 #ifndef SATMPI_BRUTEFORCE_H
 #define SATMPI_BRUTEFORCE_H
 
-#include "utils.h"
-namespace brute {
-    bool solve(CNF cnf);
-}
+#include "../algorithms.h"
+
+class SATSolverBrute : public SAT{
+private:
+    // vars here
+
+public:
+    SATSolverBrute() = default;
+    void initialize(std::istream &in) override;
+    bool solve() override;
+};
 
 #endif //SATMPI_BRUTEFORCE_H

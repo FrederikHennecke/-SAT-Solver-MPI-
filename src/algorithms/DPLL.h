@@ -5,10 +5,16 @@
 #ifndef SATMPI_DPLL_H
 #define SATMPI_DPLL_H
 
-#include "utils.h"
+#include "../algorithms.h"
 
-namespace dpll {
-    bool solve(CNF cnf);
-}
+class SATSolverDPLL : public SAT{
+private:
+    // vars here
+
+public:
+    SATSolverDPLL() = default;
+    void initialize(std::istream &in) override;
+    bool solve() override;
+};
 
 #endif //SATMPI_DPLL_H

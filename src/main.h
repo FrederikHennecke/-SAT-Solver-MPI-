@@ -6,7 +6,6 @@
 #define SAT_SOLVER_MPI_MAIN_H
 
 #include <string>
-#include "algorithms/utils.h"
 
 int main(int argc, char** argv);
 

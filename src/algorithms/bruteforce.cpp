@@ -4,8 +4,10 @@
 
 #include "bruteforce.h"
 
-namespace brute {
-    bool solve(CNF cnf) {
-        return true;
-    }
+void SATSolverBrute::initialize(std::istream &in) {
+
+}
+
+bool SATSolverBrute::solve() {
+    return false;
 }

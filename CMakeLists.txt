@@ -8,18 +8,15 @@ set(SAT_SOURCE_DIR
 )
 set(SAT_SOURCE
         ${SAT_SOURCE_DIR}/main.cpp
+        src/algorithms.h
         src/algorithms/DPLL.cpp
         src/algorithms/DPLL.h
         src/algorithms/CDCL.cpp
         src/algorithms/CDCL.h
-        src/algorithms/utils.h
-        test/unitTest.cpp
-        test/unitTest.h
-        test/unitTest.h
-        test/unitTest.h
-        src/algorithms/utils.cpp
         src/algorithms/bruteforce.cpp
         src/algorithms/bruteforce.h
+        src/algorithms/DP.cpp
+        src/algorithms/DP.h
 )
 set(SAT_LIBRARIES_DIR
         libs
@@ -96,20 +93,23 @@ if(1)
     m_add_test_with_libs(
             test_with_libs
             SOURCES
+                src/algorithms.h
                 src/algorithms/CDCL.cpp
+                src/algorithms/DP.cpp
                 src/algorithms/DPLL.cpp
                 src/algorithms/bruteforce.cpp
-                src/algorithms/utils.cpp
                 test/unitTest.cpp
             LIBRARIES
                 #OpenMP::OpenMP_CXX
+                #MPI??
     )
     m_add_test(
             test_without_libs
+            src/algorithms.h
             src/algorithms/CDCL.cpp
+            src/algorithms/DP.cpp
             src/algorithms/DPLL.cpp
             src/algorithms/bruteforce.cpp
-            src/algorithms/utils.cpp
             test/unitTest.cpp
     )
     add_custom_target(

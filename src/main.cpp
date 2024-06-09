@@ -5,29 +5,40 @@
 #include "main.h"
 #include "algorithms/DPLL.h"
 #include "algorithms/CDCL.h"
+#include "algorithms/bruteforce.h"
+#include "algorithms/DP.h"
 #include <cxxopts.hpp>
 #include <iostream>
 #include <fstream>
 
 int main(int argc, char** argv){
-    // TODO add options
     cxxopts::Options options("SAT_Solver_MPI", "Parallel SAT Solver");
     options.add_options() ("v,verbose", "Enable debug logging", cxxopts::value<bool>()->default_value("false"))
                             ("a,algorithm", "set algorithm to be used", cxxopts::value<std::string>()->default_value("dpll"))
                             ("f,file", "set file to be read, default is standard input", cxxopts::value<std::string>()->default_value(""));
 
     cxxopts::ParseResult result = options.parse(argc, argv);
-    std::cout << "Hello world!" << std::endl;
+    std::ifstream fp;
+    std::istream &in = (!result["f"].as<std::string>().empty()) ? [&]() -> std::istream& {
+        fp.open(result["f"].as<std::string>());
+        if (!fp) abort();
+        return fp;
+    }()
+            : std::cin;
 
-
-    CNF cnf = {0,0, nullptr};
-    readInput(cnf, result["f"].as<std::string>());
-    std::cout << cnf.n << cnf.m << std::endl;
-
+    SAT* solver;
     if(result["a"].as<std::string>() == "dpll")
-        std::cout << dpll::solve(cnf) << std::endl;
+        solver = new SATSolverDP();
+    else if(result["a"].as<std::string>() == "dp")
+        solver = new SATSolverDPLL();
     else if(result["a"].as<std::string>() == "cdcl")
-        std::cout << cdcl::solve(cnf) << std::endl;
-    else
-        std::cout << "Could not find algorithm" << std::endl;
+        solver = new SATSolverCDCL();
+    else if(result["a"].as<std::string>() == "brute")
+        solver = new SATSolverBrute();
+    else{
+        std::cout << "Could not find algorithm, using cdcl as default" << std::endl;
+        solver = new SATSolverCDCL();
+    }
+    solver->initialize(in);
+    std::cout << solver->solve() << std::endl;
 }

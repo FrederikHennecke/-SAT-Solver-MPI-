@@ -3,8 +3,11 @@
 //
 
 #include "DPLL.h"
-namespace dpll {
-    bool solve(CNF cnf) {
-        return true;
-    }
+
+void SATSolverDPLL::initialize(std::istream &in) {
+
+}
+
+bool SATSolverDPLL::solve() {
+    return false;
 }
