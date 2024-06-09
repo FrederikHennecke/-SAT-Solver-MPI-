@@ -31,10 +31,9 @@ int BF_Procedure(int *formula, int numc, int numl){
 	
 	//create array for true and false combinations
 	int binnum[numl];
-	int max = pow(2, numl);
 	
-	//check every binary number from 0 to max - 1, if it satisfies the formula
-	for(int i = 0, k, num, satcheck; i < max; i++){
+	//check every binary number from 2^numl - 1 to 0, if it satisfies the formula
+	for(int i = pow(2, numl) - 1, k, num, satcheck; i >= 0; i--){
 		//calculate binary code for number
 		memset(binnum, 0, numl * sizeof(int));
 		num = i;
