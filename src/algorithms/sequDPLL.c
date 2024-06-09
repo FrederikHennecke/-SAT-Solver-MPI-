@@ -154,7 +154,7 @@ int Clause_Check(int *clause, int numl, int *assignment){
 void Unit_Propagation(int *formula, int *res_list, int *assignment, int numc, int numl){
 
 	for(int c = 0, lit, clause_len, pos; c < numc; c++){
-		if(*(res_list) == 0){ 
+		if(!*(res_list)){ 
 			//check for unit clause
 			clause_len = 0;
 			for(int l = 0; l < numl && *(formula + c * numl + l) != 0; l++){
