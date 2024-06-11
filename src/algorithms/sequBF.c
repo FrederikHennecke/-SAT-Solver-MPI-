@@ -1,8 +1,7 @@
-#include<math.h>
 #include<string.h>
 
 int BF_Procedure(int *formula, int numc, int numl);
-
+int Is_Max(int *binnum, int numl);
 
 
 /*
@@ -29,21 +28,16 @@ int SequBF(int *formula, int numc, int numl){
  */
 int BF_Procedure(int *formula, int numc, int numl){
 	
-	//create array for true and false combinations
+	//create array for assignment of variables and set all of them to false
 	int binnum[numl];
+	memset(binnum, 0, numl * sizeof(int));
 	
-	//check every binary number from 2^numl - 1 to 0, if it satisfies the formula
-	for(int i = pow(2, numl) - 1, k, num, satcheck; i >= 0; i--){
-		//calculate binary code for number
-		memset(binnum, 0, numl * sizeof(int));
-		num = i;
-		k = 0;
-		while(num > 0){
-			if((num % 2) == 1)
-				binnum[k] = 1;
-			k++;
-			num /= 2;
-		}
+	//check every binary number from 0 to 2^numl - 1, if it satisfies the formula
+	for(int control = 1, satcheck; control;){
+		
+		//check, if binnum is at max
+		if(Is_Max(&binnum[0], numl))
+			control = 0;
 		
 		//check for binary number in binnum, if it satisfies formula
 		satcheck = 0;
@@ -57,7 +51,33 @@ int BF_Procedure(int *formula, int numc, int numl){
 		}
 		if(satcheck == numc)
 			return 1;
+			
+		//increase binnum by 1
+		for(int i = 0; control && i < numl; i++){
+			if(binnum[i] == 0){
+				binnum[i] = 1;
+				break;
+			}
+			if(binnum[i] == 1)
+				binnum[i] = 0;
+		}
 	}
 	
 	return 0;
+}
+
+
+
+/*
+ *Checks if binary number in binnum is at its maximum
+ *binnum array used to store a binary number
+ *len is length of array
+ */
+int Is_Max(int *binnum, int len){	
+
+	for(int i = 0; i < len; i++){
+		if(*(binnum + i) == 0)
+			return 0;
+	}
+	return 1;
 }
