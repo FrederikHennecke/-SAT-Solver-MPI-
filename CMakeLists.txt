@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.14)
 
+option(BUILD_TESTS "Build the tests" OFF)
+
 set(SAT_PROJECT_NAME
         SATMPI
 )
@@ -71,7 +73,7 @@ if (NOT (TARGET gtest AND TARGET gtest_main))
 endif()
 
 
-if(1)
+if(BUILD_TESTS)
     include (CTest)
     enable_testing()
 
