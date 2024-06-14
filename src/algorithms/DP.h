@@ -10,12 +10,21 @@
 
 class SATSolverDP : public SAT{
 private:
-    // vars here
+    int numl{};
+    int numc{};
+    std::vector<std::vector<int>> formula;
+    std::vector<int>res_list;
+    std::vector<int> assignment;
 
 public:
     SATSolverDP() = default;
     void initialize(std::istream &in) override;
     bool solve() override;
+    static int Contains(std::vector<int>& v, int i);
+    int DP_Procedure();
+    void Unit_Propagation();
+    void Eliminate_Not_CNF();
+    void Pure_Lit_Elim();
 };
 
 

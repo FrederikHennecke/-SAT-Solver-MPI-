@@ -6,15 +6,22 @@
 #define SATMPI_BRUTEFORCE_H
 
 #include "../algorithms.h"
+#include<cmath>
+#include<cstring>
+#include<cstdlib>
 
 class SATSolverBrute : public SAT{
 private:
-    // vars here
+    int numl{};
+    int numc{};
+    std::vector<std::vector<int>> formula;
+
 
 public:
     SATSolverBrute() = default;
     void initialize(std::istream &in) override;
     bool solve() override;
+    static int Is_Max(const int *binnum, int len);
 };
 
 #endif //SATMPI_BRUTEFORCE_H

@@ -11,6 +11,8 @@ set(SAT_SOURCE
         src/algorithms.h
         src/algorithms/DPLL.cpp
         src/algorithms/DPLL.h
+        src/algorithms/DP.cpp
+        src/algorithms/DP.h
         src/algorithms/CDCL.cpp
         src/algorithms/CDCL.h
         src/algorithms/bruteforce.cpp

@@ -2,8 +2,6 @@
 #define SATMPI_CDCL_H
 
 #include "../algorithms.h"
-#include <vector>
-#include <iostream>
 #include <random>
 #include <algorithm>
 

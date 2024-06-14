@@ -27,9 +27,9 @@ int main(int argc, char** argv){
             : std::cin;
 
     SAT* solver;
-    if(result["a"].as<std::string>() == "dpll")
+    if(result["a"].as<std::string>() == "dp")
         solver = new SATSolverDP();
-    else if(result["a"].as<std::string>() == "dp")
+    else if(result["a"].as<std::string>() == "dpll")
         solver = new SATSolverDPLL();
     else if(result["a"].as<std::string>() == "cdcl")
         solver = new SATSolverCDCL();
