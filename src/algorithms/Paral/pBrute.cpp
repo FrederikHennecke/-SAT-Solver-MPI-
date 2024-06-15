@@ -67,7 +67,7 @@ bool SATSolverBruteP::solve() {
         binnum2[i] = std::vector<bool>(numl, false);
         unsigned long long tmp = world_rank*partition;
         for(;tmp!=0;){
-            bool b = tmp%1;
+            bool b = tmp&1;
             tmp = tmp >> 1;
             binnum2[i].push_back(b);
         }
