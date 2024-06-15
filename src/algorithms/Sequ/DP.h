@@ -6,7 +6,7 @@
 #define SATMPI_DP_H
 
 
-#include "../algorithms.h"
+#include "../../algorithms.h"
 
 class SATSolverDP : public SAT{
 private:

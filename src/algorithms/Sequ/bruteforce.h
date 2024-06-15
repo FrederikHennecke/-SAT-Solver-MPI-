@@ -5,7 +5,7 @@
 #ifndef SATMPI_BRUTEFORCE_H
 #define SATMPI_BRUTEFORCE_H
 
-#include "../algorithms.h"
+#include "../../algorithms.h"
 #include<cmath>
 #include<cstring>
 #include<cstdlib>
@@ -21,7 +21,7 @@ public:
     SATSolverBrute() = default;
     void initialize(std::istream &in) override;
     bool solve() override;
-    static int Is_Max(const int *binnum, int len);
+    static int Is_Max(const std::vector<bool>& binnum, int len);
 };
 
 #endif //SATMPI_BRUTEFORCE_H

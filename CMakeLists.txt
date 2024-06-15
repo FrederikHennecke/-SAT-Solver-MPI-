@@ -9,16 +9,19 @@ set(SAT_SOURCE_DIR
 set(SAT_SOURCE
         ${SAT_SOURCE_DIR}/main.cpp
         src/algorithms.h
-        src/algorithms/DPLL.cpp
-        src/algorithms/DPLL.h
-        src/algorithms/DP.cpp
-        src/algorithms/DP.h
-        src/algorithms/CDCL.cpp
-        src/algorithms/CDCL.h
-        src/algorithms/bruteforce.cpp
-        src/algorithms/bruteforce.h
-        src/algorithms/DP.cpp
-        src/algorithms/DP.h
+        src/algorithms/Sequ/DPLL.cpp
+        src/algorithms/Sequ/DPLL.h
+        src/algorithms/Sequ/DP.cpp
+        src/algorithms/Sequ/DP.h
+        src/algorithms/Sequ/CDCL.cpp
+        src/algorithms/Sequ/CDCL.h
+        src/algorithms/Sequ/bruteforce.cpp
+        src/algorithms/Sequ/bruteforce.h
+        src/algorithms/Sequ/DP.cpp
+        src/algorithms/Sequ/DP.h
+        src/algorithms/Paral/pBrute.cpp
+        src/algorithms/Paral/pBrute.h
+        src/algorithms/Paral/algos.h
 )
 set(SAT_LIBRARIES_DIR
         libs
@@ -57,8 +60,8 @@ FetchContent_MakeAvailable(cxxopts)
 ###########
 add_executable(${SAT_PROJECT_NAME} ${SAT_SOURCE})
 
-# find_package(MPI REQUIRED)
-# find_package(OpenMP REQUIRED)
+find_package(MPI REQUIRED)
+find_package(OpenMP REQUIRED)
 
 foreach(LIBRARY ${SAT_LIBRARIES})
     add_subdirectory("${SAT_LIBRARIES_DIR}/${LIBRARY}")
@@ -96,22 +99,21 @@ if(1)
             test_with_libs
             SOURCES
                 src/algorithms.h
-                src/algorithms/CDCL.cpp
-                src/algorithms/DP.cpp
-                src/algorithms/DPLL.cpp
-                src/algorithms/bruteforce.cpp
+            src/algorithms/Sequ/CDCL.cpp
+            src/algorithms/Sequ/DP.cpp
+            src/algorithms/Sequ/DPLL.cpp
+            src/algorithms/Sequ/bruteforce.cpp
                 test/unitTest.cpp
             LIBRARIES
-                #OpenMP::OpenMP_CXX
-                #MPI??
+                OpenMP::OpenMP_CXX
     )
     m_add_test(
             test_without_libs
             src/algorithms.h
-            src/algorithms/CDCL.cpp
-            src/algorithms/DP.cpp
-            src/algorithms/DPLL.cpp
-            src/algorithms/bruteforce.cpp
+            src/algorithms/Sequ/CDCL.cpp
+            src/algorithms/Sequ/DP.cpp
+            src/algorithms/Sequ/DPLL.cpp
+            src/algorithms/Sequ/bruteforce.cpp
             test/unitTest.cpp
     )
     add_custom_target(

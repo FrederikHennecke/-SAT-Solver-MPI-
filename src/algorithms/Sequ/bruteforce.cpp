@@ -48,14 +48,13 @@ void SATSolverBrute::initialize(std::istream &in) {
  */
 bool SATSolverBrute::solve() {
     //create array for assignment of variables and set all of them to false
-    int binnum[numl];
-    memset(binnum, 0, numl * sizeof(int));
+    std::vector<bool> binnum(numl, false);
 
     //check every binary number from 0 to 2^numl - 1, if it satisfies the formula
     for(int control = 1, satcheck; control;){
 
         //check, if binnum is at max
-        if(Is_Max(&binnum[0], numl))
+        if(Is_Max(binnum, numl))
             control = 0;
 
         //check for binary number in binnum, if it satisfies formula
@@ -74,11 +73,11 @@ bool SATSolverBrute::solve() {
         //increase binnum by 1
         for(int i = 0; control && i < numl; i++){
             if(binnum[i] == 0){
-                binnum[i] = 1;
+                binnum[i] = true;
                 break;
             }
             if(binnum[i] == 1)
-                binnum[i] = 0;
+                binnum[i] = false;
         }
     }
 
@@ -90,9 +89,9 @@ bool SATSolverBrute::solve() {
  *binnum array used to store a binary number
  *len is length of array
  */
-int SATSolverBrute::Is_Max(const int *binnum, int len) {
+int SATSolverBrute::Is_Max(const std::vector<bool>& binnum, int len) {
     for(int i = 0; i < len; i++){
-        if(*(binnum + i) == 0)
+        if(binnum[i] == 0)
             return 0;
     }
     return 1;
