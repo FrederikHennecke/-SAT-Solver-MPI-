@@ -11,6 +11,8 @@ class SATSolverBruteP : public SAT{
 private:
     int numl{};
     int numc{};
+    bool ret{};
+
     std::vector<std::vector<int>> formula;
 
 
@@ -19,6 +21,7 @@ public:
     void initialize(std::istream &in) override;
     bool solve() override;
     static int Is_Max(const std::vector<bool>& binnum, int len);
+    bool mpi(std::vector<bool> binnum);
 };
 
 

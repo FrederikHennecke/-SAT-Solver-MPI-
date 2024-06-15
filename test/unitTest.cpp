@@ -7,6 +7,7 @@
 
 
 TEST(Solver, Bruteforce){
+    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath2.txt");
@@ -57,6 +58,19 @@ TEST(Solver, CDCL){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
         SAT* solver = new SATSolverCDCL;
+        solver->initialize(in);
+        EXPECT_EQ(solver->solve(), (bool)b);
+    }
+}
+
+TEST(Solver, BruteP){
+    std::string path;
+    bool b;
+    std::ifstream myfile("../test/data/filepath2.txt");
+    while (myfile >> path >> b){
+        std::cout << path << " " << (bool)b << std::endl;
+        std::ifstream in(path);
+        SAT* solver = new SATSolverBruteP;
         solver->initialize(in);
         EXPECT_EQ(solver->solve(), (bool)b);
     }

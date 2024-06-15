@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include "pBrute.h"
+#include "math.h"
 /*
  *Author: Pascal Brockmann
  *Date: 09.06.2024
@@ -47,41 +48,59 @@ void SATSolverBruteP::initialize(std::istream &in) {
  *return 1 if satisfiable, 0 if not
  */
 bool SATSolverBruteP::solve() {
+    MPI_Init(NULL, NULL);
+    int world_size;
+    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+
+    int world_rank;
+    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+    bool finished = false;
+
     //create array for assignment of variables and set all of them to false
-    std::vector<bool> binnum(numl, false);
-
+    std::vector<std::vector<bool>> binnum2(world_size);
+    
     //check every binary number from 0 to 2^numl - 1, if it satisfies the formula
-    for(int control = 1, satcheck; control;){
+    unsigned long long n = pow(2, numl);
+    unsigned long long partition = n/world_size;
 
-        //check, if binnum is at max
-        if(Is_Max(binnum, numl))
-            control = 0;
-
-        //check for binary number in binnum, if it satisfies formula
-        satcheck = 0;
-        for(int c = 0; c < numc; c++){
-            for(int l = 0; l < numl; l++){
-                if((formula[c][l] > 0 && binnum[l] == 1) || (formula[c][l] < 0 && binnum[l] == 0)){
-                    satcheck++;
-                    break;
-                }
-            }
-        }
-        if(satcheck == numc)
-            return true;
-
-        //increase binnum by 1
-        for(int i = 0; control && i < numl; i++){
-            if(binnum[i] == 0){
-                binnum[i] = true;
-                break;
-            }
-            if(binnum[i] == 1)
-                binnum[i] = false;
+    for(int i=0; i< world_size; i++){
+        binnum2[i] = std::vector<bool>(numl, false);
+        unsigned long long tmp = world_rank*partition;
+        for(;tmp!=0;){
+            bool b = tmp%1;
+            tmp = tmp >> 1;
+            binnum2[i].push_back(b);
         }
     }
 
-    return false;
+
+
+
+    for(unsigned long long control = world_rank*partition; control <= world_rank*partition+partition; control++){
+        if(mpi(binnum2[world_rank]) == true){
+            finished = true;
+            break;
+        }
+        if(finished)
+            break;
+
+    //increase binnum by 1
+        for(int i = 0; control && i < numl; i++){
+            if(binnum2[world_rank][i] == 0){
+                binnum2[world_rank][i] = true;
+                break;
+            }
+            if(binnum2[world_rank][i] == 1)
+                binnum2[world_rank][i] = false;
+        }
+
+
+
+    }
+    MPI_Barrier(MPI_COMM_WORLD);
+
+    MPI_Finalize();
+    return finished;
 }
 
 /*
@@ -95,4 +114,26 @@ int SATSolverBruteP::Is_Max(const std::vector<bool>& binnum, int len) {
             return 0;
     }
     return 1;
+}
+
+bool SATSolverBruteP::mpi(std::vector<bool> binnum){
+    int control = 1;
+    int satcheck = 0;
+        //check, if binnum is at max
+        if(Is_Max(binnum, numl))
+            control = 0;
+
+        //check for binary number in binnum, if it satisfies formula
+        for(int c = 0; c < numc; c++){
+            for(int l = 0; l < numl; l++){
+                if((formula[c][l] > 0 && binnum[l] == 1) || (formula[c][l] < 0 && binnum[l] == 0)){
+                    satcheck++;
+                    break;
+                }
+            }
+        }
+        if(satcheck == numc){
+            return true;
+        }            
+        return false;
 }

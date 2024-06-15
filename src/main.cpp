@@ -7,6 +7,7 @@
 #include "algorithms/Sequ/CDCL.h"
 #include "algorithms/Sequ/bruteforce.h"
 #include "algorithms/Sequ/DP.h"
+#include "algorithms/Paral/pBrute.h"
 #include <cxxopts.hpp>
 #include <iostream>
 #include <fstream>
@@ -26,6 +27,8 @@ int main(int argc, char** argv){
     }()
             : std::cin;
 
+
+    std::cout << "....";
     SAT* solver;
     if(result["a"].as<std::string>() == "dp")
         solver = new SATSolverDP();
@@ -35,10 +38,12 @@ int main(int argc, char** argv){
         solver = new SATSolverCDCL();
     else if(result["a"].as<std::string>() == "brute")
         solver = new SATSolverBrute();
+    else if(result["a"].as<std::string>() == "brutep")
+        solver = new SATSolverBruteP();
     else{
         std::cout << "Could not find algorithm, using cdcl as default" << std::endl;
         solver = new SATSolverCDCL();
     }
     solver->initialize(in);
-    std::cout << solver->solve() << std::endl;
+    std::cout << "...." << solver->solve() << std::endl;
 }

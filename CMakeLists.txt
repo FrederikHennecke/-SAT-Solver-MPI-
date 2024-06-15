@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.14)
 
-option(BUILD_TESTS "Build the tests" OFF)
+option(BUILD_TESTS "Build the tests" ON)
 
 set(SAT_PROJECT_NAME
         SATMPI
@@ -105,6 +105,7 @@ if(BUILD_TESTS)
                 src/algorithms/Sequ/DP.cpp
                 src/algorithms/Sequ/DPLL.cpp
                 src/algorithms/Sequ/bruteforce.cpp
+                src/algorithms/Paral/pBrute.cpp
                 test/unitTest.cpp
             LIBRARIES
                 OpenMP::OpenMP_CXX
@@ -116,6 +117,7 @@ if(BUILD_TESTS)
             src/algorithms/Sequ/DP.cpp
             src/algorithms/Sequ/DPLL.cpp
             src/algorithms/Sequ/bruteforce.cpp
+            src/algorithms/Paral/pBrute.cpp
             test/unitTest.cpp
     )
     add_custom_target(
@@ -124,3 +126,5 @@ if(BUILD_TESTS)
             COMMAND ${CMAKE_COMMAND} -E cat "${CMAKE_BINARY_DIR}/Testing/Temporary/MemoryChecker.*.log"
             WORKING_DIRECTORY "${CMAKE_BINARY_DIR}")
 endif()
+
+target_link_libraries(${SAT_PROJECT_NAME}  MPI::MPI_CXX)
