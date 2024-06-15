@@ -5,9 +5,9 @@
 #ifndef SATMPI_UNITTEST_H
 #define SATMPI_UNITTEST_H
 #include "gtest/gtest.h"
-#include "../src/algorithms/DPLL.h"
-#include "../src/algorithms/DP.h"
-#include "../src/algorithms/CDCL.h"
-#include "../src/algorithms/bruteforce.h"
+#include "../src/algorithms/Sequ/DPLL.h"
+#include "../src/algorithms/Sequ/DP.h"
+#include "../src/algorithms/Sequ/CDCL.h"
+#include "../src/algorithms/Sequ/bruteforce.h"
 #include <fstream>
 #endif //SATMPI_UNITTEST_H

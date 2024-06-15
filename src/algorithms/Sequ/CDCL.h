@@ -1,7 +1,7 @@
 #ifndef SATMPI_CDCL_H
 #define SATMPI_CDCL_H
 
-#include "../algorithms.h"
+#include "../../algorithms.h"
 #include <random>
 #include <algorithm>
 

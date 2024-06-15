@@ -5,7 +5,7 @@
 #ifndef SATMPI_DPLL_H
 #define SATMPI_DPLL_H
 
-#include "../algorithms.h"
+#include "../../algorithms.h"
 
 class SATSolverDPLL : public SAT{
 private:

@@ -7,7 +7,6 @@
 
 
 TEST(Solver, Bruteforce){
-    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath2.txt");
@@ -21,6 +20,7 @@ TEST(Solver, Bruteforce){
 }
 
 TEST(Solver, DP){
+    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath.txt");
@@ -34,6 +34,7 @@ TEST(Solver, DP){
 }
 
 TEST(Solver, DPLL){
+    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath.txt");

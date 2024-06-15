@@ -3,10 +3,10 @@
 //
 
 #include "main.h"
-#include "algorithms/DPLL.h"
-#include "algorithms/CDCL.h"
-#include "algorithms/bruteforce.h"
-#include "algorithms/DP.h"
+#include "algorithms/Sequ/DPLL.h"
+#include "algorithms/Sequ/CDCL.h"
+#include "algorithms/Sequ/bruteforce.h"
+#include "algorithms/Sequ/DP.h"
 #include <cxxopts.hpp>
 #include <iostream>
 #include <fstream>
