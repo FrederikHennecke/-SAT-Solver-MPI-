@@ -24,6 +24,10 @@ void SATSolverBruteP::initialize(std::istream &in) {
     in >> numl;
     in >> numc;
 
+    if(numl > 64){
+        throw std::invalid_argument("input numl is too big");
+    }
+
     int num;
     formula = std::vector<std::vector<int>>(numc);
     for(int c = 0; c < numc; c++){
