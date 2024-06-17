@@ -76,7 +76,7 @@ if (NOT (TARGET gtest AND TARGET gtest_main))
 endif()
 
 
-if(BUILD_TESTS)
+if(1)
     include (CTest)
     enable_testing()
 

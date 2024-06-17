@@ -2,9 +2,7 @@
 // Created by Frederik on 15.06.2024.
 //
 
-#include <iostream>
 #include "pBrute.h"
-#include "math.h"
 /*
  *Author: Pascal Brockmann
  *Date: 09.06.2024
@@ -52,7 +50,7 @@ void SATSolverBruteP::initialize(std::istream &in) {
  *return 1 if satisfiable, 0 if not
  */
 bool SATSolverBruteP::solve() {
-    MPI_Init(NULL, NULL);
+    MPI_Init(nullptr, nullptr);
     int world_size;
     MPI_Comm_size(MPI_COMM_WORLD, &world_size);
 
@@ -81,7 +79,7 @@ bool SATSolverBruteP::solve() {
 
 
     for(unsigned long long control = world_rank*partition; control <= world_rank*partition+partition; control++){
-        if(mpi(binnum2[world_rank]) == true){
+        if(mpi(binnum2[world_rank])){
             finished = true;
             break;
         }

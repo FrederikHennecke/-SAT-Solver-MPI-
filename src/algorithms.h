@@ -1,6 +1,7 @@
 #include <istream>
 #include "vector"
 #include "iostream"
+#include "math.h"
 #pragma once
 
 class SAT{
