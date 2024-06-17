@@ -21,9 +21,9 @@ set(SAT_SOURCE
         src/algorithms/Sequ/bruteforce.h
         src/algorithms/Sequ/DP.cpp
         src/algorithms/Sequ/DP.h
+        src/algorithms/Paral/algos.h
         src/algorithms/Paral/pBrute.cpp
         src/algorithms/Paral/pBrute.h
-        src/algorithms/Paral/algos.h
 )
 set(SAT_LIBRARIES_DIR
         libs
@@ -63,6 +63,7 @@ FetchContent_MakeAvailable(cxxopts)
 add_executable(${SAT_PROJECT_NAME} ${SAT_SOURCE})
 
 find_package(MPI REQUIRED)
+
 find_package(OpenMP REQUIRED)
 
 foreach(LIBRARY ${SAT_LIBRARIES})
@@ -70,6 +71,8 @@ foreach(LIBRARY ${SAT_LIBRARIES})
 endforeach(LIBRARY)
 target_link_libraries(${SAT_PROJECT_NAME} ${SAT_LIBRARIES})
 target_link_libraries(${SAT_PROJECT_NAME}  cxxopts::cxxopts)
+target_link_libraries(${SAT_PROJECT_NAME}  MPI::MPI_CXX)
+
 
 if (NOT (TARGET gtest AND TARGET gtest_main))
     message(FATAL_ERROR "gtest and gtest_main targets NOT found")
@@ -83,6 +86,7 @@ if(1)
     macro(m_add_test TESTNAME)
         add_executable(${TESTNAME} ${ARGN})
         target_link_libraries(${TESTNAME} GTest::gtest_main GTest::gmock)
+        target_link_libraries(${TESTNAME}  MPI::MPI_CXX)
     endmacro()
 
     macro(m_add_test_with_libs TESTNAME)
@@ -96,7 +100,6 @@ if(1)
         target_link_libraries(${TESTNAME} PUBLIC GTest::gtest_main GTest::gmock ${arg_LIBRARIES})
     endmacro()
 
-    m_add_test(unitTest test/unitTest.cpp)
     m_add_test_with_libs(
             test_with_libs
             SOURCES
@@ -105,20 +108,12 @@ if(1)
                 src/algorithms/Sequ/DP.cpp
                 src/algorithms/Sequ/DPLL.cpp
                 src/algorithms/Sequ/bruteforce.cpp
+                src/algorithms/Paral/algos.h
                 src/algorithms/Paral/pBrute.cpp
                 test/unitTest.cpp
             LIBRARIES
                 OpenMP::OpenMP_CXX
-    )
-    m_add_test(
-            test_without_libs
-            src/algorithms.h
-            src/algorithms/Sequ/CDCL.cpp
-            src/algorithms/Sequ/DP.cpp
-            src/algorithms/Sequ/DPLL.cpp
-            src/algorithms/Sequ/bruteforce.cpp
-            src/algorithms/Paral/pBrute.cpp
-            test/unitTest.cpp
+                MPI::MPI_CXX
     )
     add_custom_target(
             test_memcheck
