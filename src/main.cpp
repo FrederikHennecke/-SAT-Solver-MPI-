@@ -27,8 +27,8 @@ int main(int argc, char** argv){
     }()
             : std::cin;
 
-
-    std::cout << "....";
+    int world_rank = 0;
+    int world_size = 0;
     SAT* solver;
     if(result["a"].as<std::string>() == "dp")
         solver = new SATSolverDP();
@@ -38,12 +38,24 @@ int main(int argc, char** argv){
         solver = new SATSolverCDCL();
     else if(result["a"].as<std::string>() == "brute")
         solver = new SATSolverBrute();
-    else if(result["a"].as<std::string>() == "brutep")
+    else if(result["a"].as<std::string>() == "brutep") {
+        MPI_Init(nullptr, nullptr);
+        MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+        MPI_Comm_size(MPI_COMM_WORLD, &world_size);
         solver = new SATSolverBruteP();
+    }
     else{
         std::cout << "Could not find algorithm, using cdcl as default" << std::endl;
         solver = new SATSolverCDCL();
     }
+
     solver->initialize(in);
-    std::cout << "...." << solver->solve() << std::endl;
+    if(world_size == 0)
+        std::cout << solver->solve() << std::endl;
+    else{
+        std::vector<bool> results = std::vector<bool>(world_size, false);
+        results[world_rank] = solver->solve();
+        std::cout << results[0] << std::endl;
+        MPI_Finalize();
+    }
 }

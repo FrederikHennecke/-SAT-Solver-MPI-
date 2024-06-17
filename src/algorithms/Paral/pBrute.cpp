@@ -50,7 +50,7 @@ void SATSolverBruteP::initialize(std::istream &in) {
  *return 1 if satisfiable, 0 if not
  */
 bool SATSolverBruteP::solve() {
-    MPI_Init(nullptr, nullptr);
+
     int world_size;
     MPI_Comm_size(MPI_COMM_WORLD, &world_size);
 
@@ -101,7 +101,6 @@ bool SATSolverBruteP::solve() {
     }
     MPI_Barrier(MPI_COMM_WORLD);
 
-    MPI_Finalize();
     return finished;
 }
 

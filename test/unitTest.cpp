@@ -64,6 +64,7 @@ TEST(Solver, CDCL){
 }
 
 TEST(Solver, BruteP){
+    MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath2.txt");
@@ -74,4 +75,5 @@ TEST(Solver, BruteP){
         solver->initialize(in);
         EXPECT_EQ(solver->solve(), (bool)b);
     }
+    MPI_Finalize();
 }
