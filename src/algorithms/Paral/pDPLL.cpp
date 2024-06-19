@@ -66,15 +66,12 @@ int SATSolverDPLLP::DPLL_Procedure(){
 	print_formula();
 	print_assignment();
 	std::cout << world_rank << "-1" << std::endl;
-	
 	Assignment_Check();
 
 	std::cout << world_rank << "-2" << std::endl;
-
 	Unit_Propagation();
 
 	std::cout << world_rank << "-3" << std::endl;
-
 	Pure_Lit_Elim();	
 	std::cout << world_rank << "-4" << std::endl;
 
@@ -145,7 +142,6 @@ void SATSolverDPLLP::Assignment_Check(){
 			}	
 		}
 	}
-	return;
 }
 
 

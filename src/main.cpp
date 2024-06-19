@@ -67,7 +67,7 @@ int main(int argc, char** argv){
     results[world_rank] = solver->solve();
     if(init)
         MPI_Barrier(MPI_COMM_WORLD);
-    std::cout << results[0] << std::endl;
+    std::cout << results[world_rank] << std::endl;
 
     if(init)
         MPI_Finalize();
