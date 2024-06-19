@@ -76,3 +76,18 @@ TEST(Solver, BruteP){
     }
     MPI_Finalize();
 }
+
+TEST(Solver, DPLLP){
+    MPI_Init(nullptr, nullptr);
+    std::string path;
+    bool b;
+    std::ifstream myfile("../test/data/filepath2.txt");
+    while (myfile >> path >> b){
+        std::cout << path << " " << (bool)b << std::endl;
+        std::ifstream in(path);
+        SAT* solver = new SATSolverDPLLP();
+        solver->initialize(in);
+        EXPECT_EQ(solver->solve(), (bool)b);
+    }
+    MPI_Finalize();
+}

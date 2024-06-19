@@ -8,6 +8,7 @@
 #include "algorithms/Sequ/bruteforce.h"
 #include "algorithms/Sequ/DP.h"
 #include "algorithms/Paral/pBrute.h"
+#include "algorithms/Paral/pDPLL.h"
 #include <cxxopts.hpp>
 #include <iostream>
 #include <fstream>
@@ -43,6 +44,11 @@ int main(int argc, char** argv){
         MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
         MPI_Comm_size(MPI_COMM_WORLD, &world_size);
         solver = new SATSolverBruteP();
+    } else if(result["a"].as<std::string>() == "dpllp") {
+        MPI_Init(nullptr, nullptr);
+        MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+        MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+        solver = new SATSolverDPLLP();
     }
     else{
         std::cout << "Could not find algorithm, using cdcl as default" << std::endl;

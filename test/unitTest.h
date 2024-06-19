@@ -10,5 +10,6 @@
 #include "../src/algorithms/Sequ/CDCL.h"
 #include "../src/algorithms/Sequ/bruteforce.h"
 #include "../src/algorithms/Paral/pBrute.h"
+#include "../src/algorithms/Paral/pDPLL.h"
 #include <fstream>
 #endif //SATMPI_UNITTEST_H
