@@ -1,16 +1,5 @@
 #include"pDPLL.h"
 
-
-void SATSolverDPLLP::print_formula(){
-	std::cout << world_rank << "formula: \n";
-	for(int i=0;i<formula.size();i++){
-		for(int j=0;j<formula[i].size();j++){
-			std::cout << formula[i][j] << " ";
-		}
-		std::cout << "\n";
-	}
-}
-
 void SATSolverDPLLP::print_assignment(){
 	std::cout << world_rank << "assignment: \n";
 	for(int i=0;i<assignment.size();i++){
@@ -47,12 +36,28 @@ void SATSolverDPLLP::initialize(std::istream &in) {
     MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
 
 	assignment = std::vector<short>(numl, 0);
-	print_formula();
-	print_assignment();
+	int pot = log2(world_size);
+	int tmp = world_rank;
+	int i = 0;
+	do{
+        bool b = tmp&1;
+        tmp = tmp >> 1;
+		assignment[i] = b ? 1 : -1;
+		i++;
+    }while(tmp!=0);
+
+	//print_assignment();
+	MPI_Win_allocate_shared(sizeof(bool), sizeof(bool), MPI_INFO_NULL, MPI_COMM_WORLD, &isfinished, &win);
+
+	*isfinished = false;
 }
 
 bool SATSolverDPLLP::solve(){
-	return (bool) DPLL_Procedure();
+	if(DPLL_Procedure()){
+		*isfinished = true;
+		return true;
+	}
+	return false;
 }
 
 /*
@@ -63,17 +68,14 @@ bool SATSolverDPLLP::solve(){
  *return 1 if satisfiable, 0 if not
  */
 int SATSolverDPLLP::DPLL_Procedure(){
-	print_formula();
-	print_assignment();
-	std::cout << world_rank << "-1" << std::endl;
+	if(*isfinished){
+		return true;
+	}
 	Assignment_Check();
 
-	std::cout << world_rank << "-2" << std::endl;
 	Unit_Propagation();
 
-	std::cout << world_rank << "-3" << std::endl;
 	Pure_Lit_Elim();	
-	std::cout << world_rank << "-4" << std::endl;
 
 	//stopping condition
 	if(formula.empty())
@@ -82,8 +84,6 @@ int SATSolverDPLLP::DPLL_Procedure(){
 		if(formula[c].empty())
 			return 0;
 	}
-
-	std::cout << world_rank << "-5" << std::endl;
 	
 	//DPLL procedure
 	//check which variable has to be assigned next
@@ -94,14 +94,11 @@ int SATSolverDPLLP::DPLL_Procedure(){
 		if(!assignment[i])
 			break;
 	}
-	std::cout << world_rank << "-6" << std::endl;
 		
 	//set next variable to true and start next recursion-step
 	assignment[pos] = 1;
 	if(DPLL_Procedure())
 		return 1;
-
-	std::cout << world_rank << "-7" << std::endl;
 		
 	//set next variable to false and start next recursion-step
 	assignment[pos] = -1;

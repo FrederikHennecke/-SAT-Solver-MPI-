@@ -13,13 +13,14 @@ private:
     int numc{};
     int world_size{};
     int world_rank{};
+    bool* isfinished{};
+    MPI_Win win{};
     std::vector<std::vector<short>> formula;
     std::vector<short> assignment;
 
 public:
     SATSolverDPLLP() = default;
     void initialize(std::istream &in) override;
-    void print_formula();
     void print_assignment();
     bool solve() override;
     int DPLL_Procedure();

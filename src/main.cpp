@@ -63,11 +63,11 @@ int main(int argc, char** argv){
     MPI_Initialized(&init);
 
     solver->initialize(in);
-    std::vector<bool> results = std::vector<bool>(world_size, false);
-    results[world_rank] = solver->solve();
+    bool results = solver->solve();
     if(init)
         MPI_Barrier(MPI_COMM_WORLD);
-    std::cout << results[world_rank] << std::endl;
+    if(world_rank == 0)
+        std::cout << results << std::endl;
 
     if(init)
         MPI_Finalize();
