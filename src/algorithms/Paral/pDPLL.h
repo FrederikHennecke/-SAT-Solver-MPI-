@@ -2,8 +2,8 @@
 // Created by Frederik on 19.05.2024.
 //
 
-#ifndef SATMPI_DPLL_H
-#define SATMPI_DPLL_H
+#ifndef SATMPI_DPLLP_H
+#define SATMPI_DPLLP_H
 
 #include "algos.h"
 
@@ -11,12 +11,16 @@ class SATSolverDPLLP : public SAT{
 private:
     int numl{};
     int numc{};
+    int world_size{};
+    int world_rank{};
     std::vector<std::vector<short>> formula;
     std::vector<short> assignment;
 
 public:
     SATSolverDPLLP() = default;
     void initialize(std::istream &in) override;
+    void print_formula();
+    void print_assignment();
     bool solve() override;
     int DPLL_Procedure();
     void Assignment_Check();
@@ -25,4 +29,4 @@ public:
     int Contains(std::vector<short> vec, short i);
 };
 
-#endif //SATMPI_DPLL_H
+#endif //SATMPI_DPLLP_H

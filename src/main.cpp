@@ -48,20 +48,27 @@ int main(int argc, char** argv){
         MPI_Init(nullptr, nullptr);
         MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
         MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+
+        if(std::bitset<32>(world_size).count() != 1 && world_size>=2){
+            std::cout << "world_size has to be a power of 2" << std::endl;
+            return 1; 
+        }
         solver = new SATSolverDPLLP();
     }
     else{
         std::cout << "Could not find algorithm, using cdcl as default" << std::endl;
         solver = new SATSolverCDCL();
     }
+    int init = 0;
+    MPI_Initialized(&init);
 
     solver->initialize(in);
-    if(world_size == 0)
-        std::cout << solver->solve() << std::endl;
-    else{
-        std::vector<bool> results = std::vector<bool>(world_size, false);
-        results[world_rank] = solver->solve();
-        std::cout << results[0] << std::endl;
+    std::vector<bool> results = std::vector<bool>(world_size, false);
+    results[world_rank] = solver->solve();
+    if(init)
+        MPI_Barrier(MPI_COMM_WORLD);
+    std::cout << results[0] << std::endl;
+
+    if(init)
         MPI_Finalize();
-    }
 }

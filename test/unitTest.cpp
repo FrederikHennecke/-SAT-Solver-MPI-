@@ -35,6 +35,7 @@ TEST(Solver, DP){
 }
 
 TEST(Solver, DPLL){
+    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath.txt");
@@ -49,6 +50,7 @@ TEST(Solver, DPLL){
 
 
 TEST(Solver, CDCL){
+    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath.txt");

@@ -21,7 +21,7 @@ void SATSolverDPLL::initialize(std::istream &in) {
     in >> numc;
 
     formula = std::vector<std::vector<short>>(numc);
-    int num;
+    short num;
     for(int c = 0; c < numc; c++){
         formula[c] = std::vector<short>();
         for(int l = 0; l < numl; l++){
