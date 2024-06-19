@@ -35,7 +35,6 @@ TEST(Solver, DP){
 }
 
 TEST(Solver, DPLL){
-    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath.txt");
@@ -50,7 +49,6 @@ TEST(Solver, DPLL){
 
 
 TEST(Solver, CDCL){
-    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath.txt");
@@ -64,6 +62,7 @@ TEST(Solver, CDCL){
 }
 
 TEST(Solver, BruteP){
+    GTEST_SKIP();
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;

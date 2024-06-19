@@ -12,6 +12,9 @@ void SATSolverDP::initialize(std::istream &in) {
             break;
     }
 
+    in >> numl;
+    in >> numc;
+
 
     formula = std::vector<std::vector<int>>(numc);
     int num;

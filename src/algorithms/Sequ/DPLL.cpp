@@ -1,5 +1,4 @@
-#include<vector>
-#include<stdio.h>
+#include"DPLL.h"
 
 
 void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment);
@@ -10,36 +9,34 @@ int Contains(std::vector<short> vec, short i);
 
 
 
-/*
- *Author: Pascal Brockmann
- *Date: 22.05.2024
- *initiator-function for a SAT-solver using the Davis-Putnam-Logemann-Loveland-algorithm (DPLL)
- *creates assignment vector and initiates the DPLL-procedure 
- *formula is pointer to formula-array
- *numc is number of clauses, numl is number of literals (dimensions of array)
- *return 1 if satisfiable, 0 if not
- */
-int SequDPLL(int *formula, int numc, int numl){
+void SATSolverDPLL::initialize(std::istream &in) {
+    while (!in.eof()) {
+        std::string s;
+        in >> s;
+        if (s == "cnf")
+            break;
+    }
 
-	//create vector of vectors which contains formula
-	std::vector<std::vector<short>> vec;
-	for(int c = 0; c < numc; c++){
-		std::vector<short> v;
-		for(int l = 0; l < numl; l++){
-			if(*(formula + c * numl + l) != 0)
-				v.push_back(*(formula + c * numl + l));
-		}
-		vec.push_back(v);
-	}
+	in >> numl;
+    in >> numc;
 
-	//create assignment vector
-	std::vector<short> assignment(numl, 0);
-	
-	//start DPLL-algorithm
-	return DPLL_Procedure(vec, assignment);
+    formula = std::vector<std::vector<short>>(numc);
+    int num;
+    for(int c = 0; c < numc; c++){
+        formula[c] = std::vector<short>();
+        for(int l = 0; l < numl; l++){
+            in >> num;
+			if(num==0)
+                break;
+            formula[c].push_back(num);
+        }
+    }
+    assignment = std::vector<short>(numl, 0);
 }
 
-
+bool SATSolverDPLL::solve(){
+	return (bool) DPLL_Procedure();
+}
 
 /*
  *SAT-solver using the Davis-Putnam-Logemann-Loveland-algorithm (DPLL)
@@ -48,13 +45,13 @@ int SequDPLL(int *formula, int numc, int numl){
  *assignment is vector of current assignment of variables
  *return 1 if satisfiable, 0 if not
  */
-int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment){
+int SATSolverDPLL::DPLL_Procedure(){
 	
-	Assignment_Check(formula, assignment);
+	Assignment_Check();
 
-	Unit_Propagation(formula, assignment);
+	Unit_Propagation();
 
-	Pure_Lit_Elim(formula, assignment);	
+	Pure_Lit_Elim();	
 
 	//stopping condition
 	if(formula.empty())
@@ -76,12 +73,12 @@ int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> a
 		
 	//set next variable to true and start next recursion-step
 	assignment[pos] = 1;
-	if(DPLL_Procedure(formula, assignment))
+	if(DPLL_Procedure())
 		return 1;
 		
 	//set next variable to false and start next recursion-step
 	assignment[pos] = -1;
-	return DPLL_Procedure(formula, assignment);
+	return DPLL_Procedure();
 }
 
 
@@ -92,7 +89,7 @@ int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> a
  *formula is vector of clause-vectors
  *assignment is vector of current assignment of variables
  */
-void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment){
+void SATSolverDPLL::Assignment_Check(){
 
 	for(unsigned long l = 0; l < assignment.size(); l++){
 		for(unsigned long c = 0; assignment[l] && c < formula.size(); c++){
@@ -128,7 +125,7 @@ void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<shor
  *formula is vector of clause-vectors
  *assignment is vector of current assignment of variables
  */
-void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
+void SATSolverDPLL::Unit_Propagation(){
 	
 	short lit;
 	for(unsigned long c = 0; c < formula.size(); c++){
@@ -169,7 +166,7 @@ void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<shor
  *formula is vector of clause-vectors
  *assignment is vector of current assignment of variables
  */
-void Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
+void SATSolverDPLL::Pure_Lit_Elim(){
 
 	short pos_check, neg_check, lit;
 	for(unsigned long l = 0; l < assignment.size(); l++){
@@ -213,7 +210,7 @@ void Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>&
  *checks, if vector (formula or clause) contains int i
  *returns 1 if array contains i, else 0
  */
-int Contains(std::vector<short> vec, short i){
+int SATSolverDPLL::Contains(std::vector<short> vec, short i){
 	for(unsigned long j = 0; j < vec.size(); j++){
 		if(vec[j] == i)
 			return 1;

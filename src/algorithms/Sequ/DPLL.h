@@ -11,20 +11,19 @@ class SATSolverDPLL : public SAT{
 private:
     int numl{};
     int numc{};
-    std::vector<std::vector<int>> formula;
-    std::vector<int>res_list;
-    std::vector<int> assignment;
+    std::vector<std::vector<short>> formula;
+    std::vector<short> assignment;
 
 public:
     SATSolverDPLL() = default;
     void initialize(std::istream &in) override;
     bool solve() override;
+    int SequDPLL();
     int DPLL_Procedure();
-    void Pure_Lit_Elim();
+    void Assignment_Check();
     void Unit_Propagation();
-    int Clause_Check(std::vector<int>& clause);
-    static int Contains(std::vector<int>& array, int i);
-    int Sat_Check();
+    void Pure_Lit_Elim();
+    int Contains(std::vector<short> vec, short i);
 };
 
 #endif //SATMPI_DPLL_H
