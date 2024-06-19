@@ -1,235 +1,222 @@
-//
-// Created by Frederik on 19.05.2024.
-//
-
-#include "DPLL.h"
-
-void SATSolverDPLL::initialize(std::istream &in) {
-    while (!in.eof()) {
-        std::string s;
-        in >> s;
-        if (s == "cnf")
-            break;
-    }
+#include<vector>
+#include<stdio.h>
 
 
-    formula = std::vector<std::vector<int>>(numc);
-    int num;
-    for(int c = 0; c < numc; c++){
-        formula[c] = std::vector<int>(numl, 0);
-        for(int l = 0; l < numl; l++){
-            in >> num;
-            formula[c][l] = num;
-            if(num==0)
-                break;
-        }
-    }
-    formula[formula.size()-1].push_back(0);
-    res_list = std::vector<int>(numc, 0);
-    assignment = std::vector<int>(numl, 0);
+void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment);
+void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<short>& assignment);
+void Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment);
+int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment);
+int Contains(std::vector<short> vec, short i);
 
+
+
+/*
+ *Author: Pascal Brockmann
+ *Date: 22.05.2024
+ *initiator-function for a SAT-solver using the Davis-Putnam-Logemann-Loveland-algorithm (DPLL)
+ *creates assignment vector and initiates the DPLL-procedure 
+ *formula is pointer to formula-array
+ *numc is number of clauses, numl is number of literals (dimensions of array)
+ *return 1 if satisfiable, 0 if not
+ */
+int SequDPLL(int *formula, int numc, int numl){
+
+	//create vector of vectors which contains formula
+	std::vector<std::vector<short>> vec;
+	for(int c = 0; c < numc; c++){
+		std::vector<short> v;
+		for(int l = 0; l < numl; l++){
+			if(*(formula + c * numl + l) != 0)
+				v.push_back(*(formula + c * numl + l));
+		}
+		vec.push_back(v);
+	}
+
+	//create assignment vector
+	std::vector<short> assignment(numl, 0);
+	
+	//start DPLL-algorithm
+	return DPLL_Procedure(vec, assignment);
 }
 
-bool SATSolverDPLL::solve() {
-    return DPLL_Procedure();
-}
 
 
 /*
  *SAT-solver using the Davis-Putnam-Logemann-Loveland-algorithm (DPLL)
  *sequential
- *formula is pointer to formula-array
- *res_list is the list of results for each clause (1 = clause is true, -1 = clause is false, 0 = undetermined
- *assignment is the assignment of true and false of literals (1 = true, -1 = false, 0 = undetermined)
- *numc is number of clauses and numl is number of literals (dimensions of array)
+ *formula is vector of clause vectors
+ *assignment is vector of current assignment of variables
  *return 1 if satisfiable, 0 if not
  */
-int SATSolverDPLL::DPLL_Procedure(){
+int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment){
+	
+	Assignment_Check(formula, assignment);
 
-    Unit_Propagation();
+	Unit_Propagation(formula, assignment);
 
-    Pure_Lit_Elim();
+	Pure_Lit_Elim(formula, assignment);	
 
-    //stopping condition
-    //check if all clauses are satisfied
-    if(Sat_Check())
-        return 1;
-    //check if a clause is not satisfiable with current assignment
-    if(Contains(res_list, -1))
-        return 0;
-
-    //DPLL procedure
-    //check which variable has to be assigned next
-    int pos = 0;
-    for(int i = 0; i < assignment.size(); i++){
-        if(assignment[i])
-            pos++;
-    }
-    //set variable to true
-    assignment[pos] = 1;
-    for(int c = 0; c < res_list.size(); c++){
-        if(!res_list[c])
-            res_list[c] = Clause_Check(formula[c]);
-    }
-
-    if(DPLL_Procedure())
-        return 1;
-    //set variable to false and reset back variables to undetermined
-    for(int i = pos + 1; i < assignment.size(); i++)
-        assignment[i] = 0;
-    assignment[pos] = -1;
-    for(int c = 0; c < res_list.size(); c++){
-        res_list[c] = Clause_Check(formula[c]);
-    }
-
-    return DPLL_Procedure();
+	//stopping condition
+	if(formula.empty())
+		return 1;
+	for(unsigned long c = 0; c < formula.size(); c++){
+		if(formula[c].empty())
+			return 0;
+	}
+	
+	//DPLL procedure
+	//check which variable has to be assigned next
+	int pos = 0;
+	for(unsigned long i = 0; i < assignment.size(); i++){
+		if(assignment[i])
+			pos++;
+		if(!assignment[i])
+			break;
+	}
+		
+	//set next variable to true and start next recursion-step
+	assignment[pos] = 1;
+	if(DPLL_Procedure(formula, assignment))
+		return 1;
+		
+	//set next variable to false and start next recursion-step
+	assignment[pos] = -1;
+	return DPLL_Procedure(formula, assignment);
 }
 
 
 
 /*
- checks if all results of satisfiability tests of all clauses are true
- res_list is array of results of satisfiability tests of each clause
- numc is number if clauses
- returns 1 if all clauses are true, else 0
+ *checks which clause is true and which literal is false with current assignment
+ *deletes claues which are true and literals which are false
+ *formula is vector of clause-vectors
+ *assignment is vector of current assignment of variables
  */
-int SATSolverDPLL::Sat_Check(){
-    for(int i = 0; i < res_list.size(); i++){
-        if(res_list[i] != 1)
-            return 0;
-    }
-    return 1;
-}
+void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment){
 
-
-
-/*
- *checks, if array (formula or clause) of length len contains int i
- *returns 1 if array contains i, else 0
- */
-int SATSolverDPLL::Contains(std::vector<int>& array, int i){
-    for(int j = 0; j < array.size(); j++){
-        if(array[j] == i){
-            return 1;
-        }
-
-    }
-    return 0;
-}
-
-
-
-/*
- *checks, if clause is satisfiable or not
- *clause is pointer to clause-array, assignment is the assignment of the literals, numl is number of literals of formula
- *returns 1 if clause is satisfied, -1 if clause is false, 0 is not conclusive yet
- */
-int SATSolverDPLL::Clause_Check(std::vector<int>& clause){
-    //check, if clause is true
-    for(int i = 0; i < numl; i++){
-        if((assignment[i] == 1 && Contains(clause, i + 1)) || (assignment[i] == -1 && Contains(clause, (i + 1) * -1)))
-            return 1;
-    }
-    //check, if clause is false
-    int count = 0, len = 0;
-    for(int i = 0; clause[i] != 0; i++)
-        len++;
-
-    for(int i = 0; i < clause.size(); i++){
-        if((assignment[i] == 1 && Contains(clause, (i + 1) * -1)) || (assignment[i] == -1 && Contains(clause, (i + 1))))
-            count++;
-    }
-    if(count == len)
-        return -1;
-
-    return 0;
+	for(unsigned long l = 0; l < assignment.size(); l++){
+		for(unsigned long c = 0; assignment[l] && c < formula.size(); c++){
+			if((assignment[l] > 0 && Contains(formula[c], l + 1)) || (assignment[l] < 0 && Contains(formula[c], (l + 1) * -1))){
+				formula.erase(formula.begin() + c);
+				c--;
+			}
+			else if(assignment[l] > 0 && Contains(formula[c], (l + 1) * -1)){
+				for(unsigned long i = 0; i < formula[c].size(); i++){
+					if(formula[c][i] == (short) (l + 1) * -1){
+						formula[c].erase(formula[c].begin() + i);
+						break;
+					}
+				}
+			}
+			else if(assignment[l] < 0 && Contains(formula[c], l + 1)){
+				for(unsigned long i = 0; i < formula[c].size(); i++){
+					if(formula[c][i] == (short) l + 1){
+						formula[c].erase(formula[c].begin() + i);
+						break;
+					}
+				}
+			}	
+		}
+	}
+	return;
 }
 
 
 
 /*
  *checks for unit-clauses, if found, sets variable to true/false and propagates
- *formula is pointer to formula-arrray
- *res_list is pointer to array, which is used to track satisfiability of each clause
- *assignment is pointer to array of current assignment of variables
- *numc is number of clauses
- *numl is number of literals
+ *formula is vector of clause-vectors
+ *assignment is vector of current assignment of variables
  */
-void SATSolverDPLL::Unit_Propagation(){
-
-    for(int c = 0, lit, clause_len, pos; c < numc; c++){
-        if(!res_list[c]){
-            //check for unit clause
-            clause_len = 0;
-            for(int l = 0; l < formula[c].size() && formula[c][l] != 0; l++){
-                pos = formula[c][l];
-                if(pos > 0)
-                    pos--;
-                if(pos < 0){
-                    pos *= -1;
-                    pos--;
-                }
-                if(assignment[pos] == 0){
-                    clause_len++;
-                    lit = formula[c][l];
-                }
-
-            }
-            //if unit clause is found, set it to true/false
-            if(clause_len == 1){
-                if(lit > 0)
-                    assignment[pos] = 1;
-                if(lit < 0)
-                    assignment[pos] = -1;
-                //check, if new assignment sets clauses to true/false
-                for(int i = 0; i < formula.size(); i++){
-                    if(res_list[i])
-                        res_list[i] = Clause_Check(formula[i]);
-                }
-            }
-        }
-    }
+void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
+	
+	short lit;
+	for(unsigned long c = 0; c < formula.size(); c++){
+		//chedk for unit clause
+		lit = 0;
+		if(formula[c].size() == 1)
+			lit = formula[c][0];
+		if(lit > 0)
+			assignment[lit - 1] = 1;
+		if(lit < 0)
+			assignment[lit * -1 - 1] = -1;
+		//if unit clause is found, set it to true/false
+		if(lit){
+			for(unsigned long k = 0; k < formula.size(); k++){
+				if(Contains(formula[k], lit)){
+					formula.erase(formula.begin() + k);
+					c = -1;
+					k--;
+				}
+				else if(Contains(formula[k], lit * -1)){
+					for(unsigned long l = 0; l < formula[k].size(); l++){
+						if(formula[k][l] == lit * -1){
+							formula[k].erase(formula[k].begin() + l);
+							break;
+						}
+					}
+				}	
+			}
+		}
+	}
+	return;
 }
 
 
 
 /*
  *checks for pure literals, sets it to true/false and propagates
- *formula is pointer to formula-arrray
- *res_list is pointer to array, which is used to track satisfiability of each clause
- *assignment is pointer to array of current assignment of variables
- *numc is number of clauses
- *numl is number of literals
+ *formula is vector of clause-vectors
+ *assignment is vector of current assignment of variables
  */
-void SATSolverDPLL::Pure_Lit_Elim(){
+void Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
 
-    for(int l = 1, pos_check, neg_check; l <= numl; l++){
-        //check for pure literal
-        if(!assignment[l - 1]){
-            pos_check = 0;
-            neg_check = 0;
-            for(int c = 0; c < formula.size(); c++){
-                if(!res_list[c] && Contains(formula[c], l))
-                    pos_check = 1;
-                if(!res_list[c] && Contains(formula[c], l * -1))
-                    neg_check = 1;
-                if(pos_check && neg_check)
-                    break;
-            }
-            //set it to true, if pure literal is positive or to false, if it is negative
-            if(pos_check && !neg_check)
-                assignment[l - 1] = 1;
+	short pos_check, neg_check, lit;
+	for(unsigned long l = 0; l < assignment.size(); l++){
+		if(!assignment[l]){
+			pos_check = 0;
+			neg_check = 0;
+			lit = 0;
+			for(unsigned long c = 0; c < formula.size(); c++){
+				if(Contains(formula[c], l + 1))
+					pos_check = 1;
+				if(Contains(formula[c], (l + 1) * -1))
+					neg_check = 1;
+				if(pos_check && neg_check)
+					break;
+			}
+			if(pos_check && !neg_check){
+				assignment[l] = 1;
+				lit = l + 1;
+			}
+			if(!pos_check && neg_check){
+				assignment[l] = -1;
+				lit = (l + 1) * -1;	
+			}
+			if(lit){
+				for(unsigned long k = 0; k < formula.size(); k++){
+					if(Contains(formula[k], lit)){
+						formula.erase(formula.begin() + k);
+						k--;
+						l = -1;
+					}
+				}
+			}
+		}
+	}
+	return;
+}
 
-            if(!pos_check && neg_check)
-                assignment[l - 1] = -1;
 
-            //check, which clauses become true with new assignment
-            if(assignment[l - 1]){
-                for(int c = 0; c < formula.size(); c++){
-                    if(!res_list[c])
-                        res_list[c] = Clause_Check(formula[c]);
-                }
-            }
-        }
-    }
+
+/*
+ *checks, if vector (formula or clause) contains int i
+ *returns 1 if array contains i, else 0
+ */
+int Contains(std::vector<short> vec, short i){
+	for(unsigned long j = 0; j < vec.size(); j++){
+		if(vec[j] == i)
+			return 1;
+	}
+	return 0;
 }
