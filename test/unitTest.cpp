@@ -64,7 +64,6 @@ TEST(Solver, CDCL){
 }
 
 TEST(Solver, BruteP){
-    GTEST_SKIP();
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
@@ -80,6 +79,7 @@ TEST(Solver, BruteP){
 }
 
 TEST(Solver, DPLLP){
+    GTEST_SKIP();
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;

@@ -36,7 +36,6 @@ void SATSolverDPLLP::initialize(std::istream &in) {
     MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
 
 	assignment = std::vector<short>(numl, 0);
-	int pot = log2(world_size);
 	int tmp = world_rank;
 	int i = 0;
 	do{

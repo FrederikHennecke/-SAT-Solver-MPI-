@@ -40,6 +40,13 @@ void SATSolverBruteP::initialize(std::istream &in) {
                 formula[c][num * -1 - 1] = num;
         }
     }
+
+
+    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+    MPI_Win_allocate_shared(sizeof(bool), sizeof(bool), MPI_INFO_NULL, MPI_COMM_WORLD, &isfinished, &win);
+
+    *isfinished = false;
 }
 
 /*
@@ -50,14 +57,6 @@ void SATSolverBruteP::initialize(std::istream &in) {
  *return 1 if satisfiable, 0 if not
  */
 bool SATSolverBruteP::solve() {
-
-    int world_size;
-    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
-
-    int world_rank;
-    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
-    bool finished = false;
-
     //create array for assignment of variables and set all of them to false
     std::vector<std::vector<bool>> binnum2(world_size);
     
@@ -80,10 +79,10 @@ bool SATSolverBruteP::solve() {
 
     for(unsigned long long control = world_rank*partition; control <= world_rank*partition+partition; control++){
         if(mpi(binnum2[world_rank])){
-            finished = true;
+            *isfinished = true;
             break;
         }
-        if(finished)
+        if(*isfinished)
             break;
 
     //increase binnum by 1
@@ -101,7 +100,7 @@ bool SATSolverBruteP::solve() {
     }
     MPI_Barrier(MPI_COMM_WORLD);
 
-    return finished;
+    return *isfinished;
 }
 
 /*

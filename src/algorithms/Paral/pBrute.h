@@ -11,7 +11,10 @@ class SATSolverBruteP : public SAT{
 private:
     int numl{};
     int numc{};
-    bool ret{};
+    int world_size{};
+    int world_rank{};
+    bool* isfinished{};
+    MPI_Win win{};
 
     std::vector<std::vector<int>> formula;
 
