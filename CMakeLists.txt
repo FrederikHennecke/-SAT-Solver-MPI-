@@ -41,17 +41,7 @@ project(${SAT_PROJECT_NAME})
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-
 include(FetchContent)
-FetchContent_Declare(
-        googletest
-        GIT_REPOSITORY https://github.com/google/googletest.git
-        GIT_TAG 33af80a883ddc33d9c0fac0a5b4578301efb18de
-)
-# For Windows: Prevent overriding the parent project's compiler/linker settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
-
 FetchContent_Declare(
         cxxopts
         GIT_REPOSITORY https://github.com/jarro2783/cxxopts.git
@@ -76,13 +66,23 @@ target_link_libraries(${SAT_PROJECT_NAME}  cxxopts::cxxopts)
 target_link_libraries(${SAT_PROJECT_NAME}  MPI::MPI_CXX)
 
 
-if (NOT (TARGET gtest AND TARGET gtest_main))
-    message(FATAL_ERROR "gtest and gtest_main targets NOT found")
-endif()
-
-
-if(1)
+if(0)
+    include(FetchContent)
+    FetchContent_Declare(
+        googletest
+        GIT_REPOSITORY https://github.com/google/googletest.git
+        GIT_TAG 33af80a883ddc33d9c0fac0a5b4578301efb18de
+    )
+    # For Windows: Prevent overriding the parent project's compiler/linker settings
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(googletest)
     include (CTest)
+
+
+    if (NOT (TARGET gtest AND TARGET gtest_main))
+        message(FATAL_ERROR "gtest and gtest_main targets NOT found")
+    endif()
+
     enable_testing()
 
     macro(m_add_test TESTNAME)

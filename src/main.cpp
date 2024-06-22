@@ -2,7 +2,9 @@
 // Created by Frederik on 18.05.2024.
 //
 
+
 #include "main.h"
+#include <bitset>
 #include "algorithms/Sequ/DPLL.h"
 #include "algorithms/Sequ/CDCL.h"
 #include "algorithms/Sequ/bruteforce.h"

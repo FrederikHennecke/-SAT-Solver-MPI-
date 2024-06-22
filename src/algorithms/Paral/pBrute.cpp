@@ -2,6 +2,7 @@
 // Created by Frederik on 15.06.2024.
 //
 
+#include <stdexcept>
 #include "pBrute.h"
 /*
  *Author: Pascal Brockmann
