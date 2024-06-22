@@ -11,11 +11,13 @@
 #include "algorithms/Sequ/DP.h"
 #include "algorithms/Paral/pBrute.h"
 #include "algorithms/Paral/pDPLL.h"
+#include <chrono>
 #include <cxxopts.hpp>
 #include <iostream>
 #include <fstream>
 
 int main(int argc, char** argv){
+    auto start = std::chrono::system_clock::now();
     cxxopts::Options options("SAT_Solver_MPI", "Parallel SAT Solver");
     options.add_options() ("v,verbose", "Enable debug logging", cxxopts::value<bool>()->default_value("false"))
                             ("a,algorithm", "set algorithm to be used", cxxopts::value<std::string>()->default_value("dpll"))
@@ -73,4 +75,8 @@ int main(int argc, char** argv){
 
     if(init)
         MPI_Finalize();
+
+    auto end = std::chrono::high_resolution_clock::now();
+    double elapsed_time_ms = std::chrono::duration<double, std::milli>(end-start).count();
+    std::cout << "elapsed time in ms: " << elapsed_time_ms << std::endl;
 }
