@@ -33,6 +33,8 @@
 
 .idea/
 
+venv/
+
 cmake-build-debug/
 
 build/

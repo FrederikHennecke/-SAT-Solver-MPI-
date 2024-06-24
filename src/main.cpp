@@ -76,7 +76,9 @@ int main(int argc, char** argv){
     if(init)
         MPI_Finalize();
 
-    auto end = std::chrono::high_resolution_clock::now();
-    double elapsed_time_ms = std::chrono::duration<double, std::milli>(end-start).count();
-    std::cout << "elapsed time in ms: " << elapsed_time_ms << std::endl;
+    if(world_rank == 0){
+        auto end = std::chrono::high_resolution_clock::now();
+        double elapsed_time_ms = std::chrono::duration<double, std::milli>(end-start).count();
+        std::cout << "elapsed time in ms: " << elapsed_time_ms << std::endl;
+    }
 }
