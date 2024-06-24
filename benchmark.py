@@ -11,6 +11,7 @@ elapsed_seconds = []
 
 for algo in algo_lst:
     for test in test_lst:
+        print(" ".join([executable_path, "-a", algo, "-f", test]))
         output = subprocess.run([executable_path, "-a", algo, "-f", test], shell=True, capture_output=True, text=True)
         print(output)
         lines = output.stdout.split("\n")
