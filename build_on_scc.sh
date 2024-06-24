@@ -6,4 +6,5 @@ module load python
 mkdir -p build && cd build
 cmake ..
 make
-python ../test/benchmark.py
+cd ..
+python benchmark.py
