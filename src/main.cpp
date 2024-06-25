@@ -31,48 +31,56 @@ int main(int argc, char** argv){
         return fp;
     }()
             : std::cin;
-
+    bool isParallel = false;
     int world_rank = 0;
-    int world_size = 0;
+    int world_size = 1;
+    MPI_Init(&argc, &argv);
+    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
     SAT* solver;
-    if(result["a"].as<std::string>() == "dp")
+    if(result["a"].as<std::string>() == "dp"){
         solver = new SATSolverDP();
-    else if(result["a"].as<std::string>() == "dpll")
+    }   
+    else if(result["a"].as<std::string>() == "dpll"){
         solver = new SATSolverDPLL();
-    else if(result["a"].as<std::string>() == "cdcl")
+    }
+    else if(result["a"].as<std::string>() == "cdcl"){
         solver = new SATSolverCDCL();
-    else if(result["a"].as<std::string>() == "brute")
+    }
+    else if(result["a"].as<std::string>() == "brute"){
         solver = new SATSolverBrute();
+    }
     else if(result["a"].as<std::string>() == "brutep") {
-        MPI_Init(nullptr, nullptr);
-        MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
-        MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+        isParallel = true;
         solver = new SATSolverBruteP();
     } else if(result["a"].as<std::string>() == "dpllp") {
-        MPI_Init(nullptr, nullptr);
-        MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
-        MPI_Comm_size(MPI_COMM_WORLD, &world_size);
-
+        isParallel = true;
         if(std::bitset<32>(world_size).count() != 1 && world_size>=2){
             std::cout << "world_size has to be a power of 2" << std::endl;
             return 1; 
         }
         solver = new SATSolverDPLLP();
-    }
-    else{
+    } else{
         std::cout << "Could not find algorithm, using cdcl as default" << std::endl;
         solver = new SATSolverCDCL();
     }
     int init = 0;
     MPI_Initialized(&init);
-
-    solver->initialize(in);
-    bool results = solver->solve();
+    bool results;
+    if(!isParallel && world_rank == 0){
+        solver->initialize(in);
+        results = solver->solve();
+    } else if(isParallel){
+        std::cout << world_rank << "-here1" << std::endl;
+        solver->initialize(in);
+        std::cout << world_rank << "-here2" << std::endl;
+        MPI_Barrier(MPI_COMM_WORLD);
+        results = solver->solve();
+    }
     if(init)
         MPI_Barrier(MPI_COMM_WORLD);
     if(world_rank == 0)
         std::cout << results << std::endl;
-
     if(init)
         MPI_Finalize();
 
