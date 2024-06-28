@@ -4,6 +4,7 @@
 
 #include <stdexcept>
 #include "pBrute.h"
+#include <algorithm>
 /*
  *Author: Pascal Brockmann
  *Date: 09.06.2024
@@ -14,6 +15,8 @@
  *return 1 if satisfiable, 0 if not
  */
 void SATSolverBruteP::initialize(std::istream &in) {
+    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
     while (!in.eof()) {
         std::string s;
         in >> s;
@@ -43,11 +46,7 @@ void SATSolverBruteP::initialize(std::istream &in) {
     }
 
 
-    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
-    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
-    MPI_Win_allocate_shared(sizeof(bool), sizeof(bool), MPI_INFO_NULL, MPI_COMM_WORLD, &isfinished, &win);
-
-    *isfinished = false;
+    isfinished = false;
 }
 
 /*
@@ -59,49 +58,55 @@ void SATSolverBruteP::initialize(std::istream &in) {
  */
 bool SATSolverBruteP::solve() {
     //create array for assignment of variables and set all of them to false
-    std::vector<std::vector<bool>> binnum2(world_size);
+    std::vector<bool> binnum = std::vector<bool>(numl, false);
+
+    // Nonblocking receive
+    int flag = 0;
+    MPI_Request request, recv_request;
+    int stopSignal;
+    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
     
     //check every binary number from 0 to 2^numl - 1, if it satisfies the formula
-    unsigned long long n = pow(2, numl);
-    unsigned long long partition = n/world_size;
-
-    for(int i=0; i< world_size; i++){
-        binnum2[i] = std::vector<bool>(numl, false);
-        unsigned long long tmp = world_rank*partition;
-        for(;tmp!=0;){
-            bool b = tmp&1;
-            tmp = tmp >> 1;
-            binnum2[i].push_back(b);
-        }
+    unsigned long long n = pow(2, numl); // 65536
+    unsigned long long partition = n/world_size; // 16384
+    
+    unsigned long long tmp = world_rank*partition; // 0, 16384, 32768, 49152
+    for(int i = 0;tmp!=0; i++){
+        bool b = tmp&1;
+        tmp = tmp >> 1;
+        binnum[i] = b;
     }
-
-
-
 
     for(unsigned long long control = world_rank*partition; control <= world_rank*partition+partition; control++){
-        if(mpi(binnum2[world_rank])){
-            *isfinished = true;
-            break;
+         // Check for stop signal
+         
+        MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
+        if (flag) {
+            return true;
         }
-        if(*isfinished)
-            break;
 
-    //increase binnum by 1
+        if(mpi(binnum)){
+            isfinished = true;
+            for(int i = 0; i < world_size; i++) {
+                if(i != world_rank) {
+                    // Sending stop signal to all the other processes
+                    MPI_Isend(&isfinished, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
+                }
+            }
+            return true;
+        }
+
+        //increase binnum by 1
         for(int i = 0; control && i < numl; i++){
-            if(binnum2[world_rank][i] == 0){
-                binnum2[world_rank][i] = true;
+            if(binnum[i] == 0){
+                binnum[i] = true;
                 break;
             }
-            if(binnum2[world_rank][i] == 1)
-                binnum2[world_rank][i] = false;
+            if(binnum[i] == 1)
+                binnum[i] = false;
         }
-
-
-
     }
-    MPI_Barrier(MPI_COMM_WORLD);
-
-    return *isfinished;
+    return isfinished;
 }
 
 /*

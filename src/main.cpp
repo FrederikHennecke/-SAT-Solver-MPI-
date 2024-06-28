@@ -17,7 +17,7 @@
 #include <fstream>
 
 int main(int argc, char** argv){
-    auto start = std::chrono::system_clock::now();
+    double elapsed_time = - MPI_Wtime();
     cxxopts::Options options("SAT_Solver_MPI", "Parallel SAT Solver");
     options.add_options() ("v,verbose", "Enable debug logging", cxxopts::value<bool>()->default_value("false"))
                             ("a,algorithm", "set algorithm to be used", cxxopts::value<std::string>()->default_value("dpll"))
@@ -61,7 +61,7 @@ int main(int argc, char** argv){
         }
         solver = new SATSolverDPLLP();
     } else{
-        std::cout << "Could not find algorithm, using cdcl as default" << std::endl;
+        std::cout << "Could not find "<< result["a"].as<std::string>() << ", using cdcl as default" << std::endl;
         solver = new SATSolverCDCL();
     }
     int init = 0;
@@ -71,22 +71,17 @@ int main(int argc, char** argv){
         solver->initialize(in);
         results = solver->solve();
     } else if(isParallel){
-        std::cout << world_rank << "-here1" << std::endl;
         solver->initialize(in);
-        std::cout << world_rank << "-here2" << std::endl;
-        MPI_Barrier(MPI_COMM_WORLD);
         results = solver->solve();
     }
-    if(init)
-        MPI_Barrier(MPI_COMM_WORLD);
-    if(world_rank == 0)
+    if(world_rank==0)
         std::cout << results << std::endl;
-    if(init)
+    if(init){
         MPI_Finalize();
+    }
 
     if(world_rank == 0){
-        auto end = std::chrono::high_resolution_clock::now();
-        double elapsed_time_ms = std::chrono::duration<double, std::milli>(end-start).count();
-        std::cout << "elapsed time in ms: " << elapsed_time_ms << std::endl;
+        elapsed_time += MPI_Wtime();
+        std::cout << "elapsed time in ms: " << elapsed_time << std::endl;
     }
 }

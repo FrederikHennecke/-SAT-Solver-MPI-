@@ -13,8 +13,7 @@ private:
     int numc{};
     int world_size{};
     int world_rank{};
-    bool* isfinished{};
-    MPI_Win win{};
+    bool isfinished{};
 
     std::vector<std::vector<int>> formula;
 

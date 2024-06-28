@@ -1,5 +1,6 @@
 #include <istream>
 #include "vector"
+#include <algorithm>
 #include "iostream"
 #include <cmath>
 #pragma once
