@@ -25,5 +25,4 @@ public:
     void Pure_Lit_Elim();
     int Contains(std::vector<short> vec, short i);
 };
-
 #endif //SATMPI_DPLL_H

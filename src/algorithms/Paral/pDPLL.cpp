@@ -45,18 +45,20 @@ void SATSolverDPLLP::initialize(std::istream &in) {
 		i++;
     }while(tmp!=0);
 
-	//print_assignment();
-	MPI_Win_allocate_shared(sizeof(bool), sizeof(bool), MPI_INFO_NULL, MPI_COMM_WORLD, &isfinished, &win);
-
-	*isfinished = false;
+	// Nonblocking receive
+    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
 }
 
 bool SATSolverDPLLP::solve(){
-	if(DPLL_Procedure()){
-		*isfinished = true;
-		return true;
-	}
-	return false;
+	int tmp = DPLL_Procedure();
+    for(int i = 0; i < world_size; i++) {
+        if(i != world_rank) {
+            // Sending stop signal to all the other processes
+            MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
+        }
+    }
+	// TODO synchronize solutions
+    return tmp;
 }
 
 /*
@@ -67,9 +69,12 @@ bool SATSolverDPLLP::solve(){
  *return 1 if satisfiable, 0 if not
  */
 int SATSolverDPLLP::DPLL_Procedure(){
-	if(*isfinished){
-		return true;
-	}
+
+	MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
+    if (flag) {
+        return flag;
+    }
+	
 	Assignment_Check();
 
 	Unit_Propagation();

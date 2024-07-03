@@ -82,6 +82,6 @@ int main(int argc, char** argv){
 
     if(world_rank == 0){
         elapsed_time += MPI_Wtime();
-        std::cout << "elapsed time in ms: " << elapsed_time << std::endl;
+        std::cout << "elapsed time in s: " << elapsed_time << std::endl;
     }
 }

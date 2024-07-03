@@ -4,6 +4,7 @@
 #SBATCH -n 4
 #SBATCH --ntasks-per-node=1
 export SCOREP_ENABLE_TRACING=true
+export SCOREP_TOTAL_MEMORY=64M
 module load cmake
 module load scorep
 module load gcc
@@ -16,8 +17,8 @@ mkdir -p build && cd build
 SCOREP_WRAPPER=off cmake .. -DCMAKE_C_COMPILER=scorep-gcc -DCMAKE_CXX_COMPILER=scorep-g++
 make
 
-algos=( "brute" "brutep" ) # "brute" "dp" "dpll" "brutep" "dpllp" 
-inputs=( "../test/data/input_4_4.txt" "../test/data/input_5_5.txt" ) #"../test/data/input_2_2.txt" "../test/data/input_3_3.txt" "../test/data/input_3_5.txt"
+algos=( "brute" ) # "brute" "dp" "dpll" "brutep" "dpllp" 
+inputs=( "../test/data/input_5_6.txt" ) #"../test/data/input_2_2.txt" "../test/data/input_3_3.txt" "../test/data/input_3_5.txt"
 
 for value in "${algos[@]}" 
 do

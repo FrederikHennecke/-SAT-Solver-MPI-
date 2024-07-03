@@ -13,10 +13,13 @@ private:
     int numc{};
     int world_size{};
     int world_rank{};
-    bool* isfinished{};
     MPI_Win win{};
     std::vector<std::vector<short>> formula;
     std::vector<short> assignment;
+
+    int flag{};
+    MPI_Request request{}, recv_request{};
+    int stopSignal{};
 
 public:
     SATSolverDPLLP() = default;

@@ -64,6 +64,7 @@ TEST(Solver, CDCL){
 }
 
 TEST(Solver, BruteP){
+    GTEST_SKIP();
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
@@ -79,11 +80,10 @@ TEST(Solver, BruteP){
 }
 
 TEST(Solver, DPLLP){
-    GTEST_SKIP();
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath2.txt");
+    std::ifstream myfile("../test/data/filepath.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);

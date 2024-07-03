@@ -1,14 +1,5 @@
 #include"DPLL.h"
 
-
-void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment);
-void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<short>& assignment);
-void Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment);
-int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment);
-int Contains(std::vector<short> vec, short i);
-
-
-
 void SATSolverDPLL::initialize(std::istream &in) {
     while (!in.eof()) {
         std::string s;
@@ -54,6 +45,7 @@ int SATSolverDPLL::DPLL_Procedure(){
 	Pure_Lit_Elim();	
 
 	//stopping condition
+	std::cout << formula.size() << " <- formula size\n";
 	if(formula.empty())
 		return 1;
 	for(unsigned long c = 0; c < formula.size(); c++){
