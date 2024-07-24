@@ -11,257 +11,309 @@ void SATSolverCDCL::initialize(std::istream &in) {
         if (s == "cnf")
             break;
     }
-    in >> literal_count;
-    in >> clause_count;
 
-    assigned_literal_count = 0;
-    kappa_antecedent = -1;
-    pick_counter = 0;
-    already_unsatisfied = false;
-
-    literals = std::vector<int>(literal_count, -1);
-    literal_frequency = std::vector<int>(literal_count, 0);
-    literal_polarity = std::vector<int>(literal_count, 0);
-    literal_list_per_clause = std::vector<std::vector<int>>(clause_count);
-    literal_antecedent = std::vector<int>(literal_count, -1);
-    literal_decision_level = std::vector<int>(literal_count, -1);
-
-    int literal;
-    int literal_count_in_clause;
-    for (int i = 0; i < clause_count; i++) {
-        literal_count_in_clause = 0;
-        while (true) {
-            in >> literal;
-            if (literal > 0) {
-                literal_list_per_clause[i].push_back(literal);
-                literal_frequency[literal - 1]++;
-                literal_polarity[literal - 1]++;
-            } else if (literal < 0) {
-                literal_list_per_clause[i].push_back(literal);
-                literal_frequency[-1 - literal]++;
-                literal_polarity[-1 - literal]--;
-            } else {
-                if (literal_count_in_clause == 0)
-                    already_unsatisfied = true;
+    in >> numl;
+    in >> numc;
+    formula = std::vector<std::vector<int>>(numc);
+    short num;
+    for(int c = 0; c<numc; c++){
+        formula[c] = std::vector<int>();
+        for(int l = 0; true; l++){
+            in >> num;
+            if(num==0)
                 break;
-            }
-            literal_count_in_clause++;
+            formula[c].push_back(num);
         }
     }
-    original_literal_frequency = std::vector<int>(literal_frequency);
+
+    conflict_int = 0;
+    decision = std::vector<int>();
+    counter = std::map<int, double>();
+    assignment = std::vector<int>();
+    literal_watch = std::map<int, std::vector<int>>();
+    clauses_literal_watched = std::vector<std::vector<int>>();
+
+    reset_luby();
+    conflict_limit = luby_base * generateLuby();
+}
+
+bool SATSolverCDCL::solve(){
+    return Procedure() != -1;
+}
+
+int SATSolverCDCL::Procedure(){
+    if(Unit_Propagation()==-1){
+        return -1;
+    }
+    back = assignment;
+    VSIDS_init();
+    create_watchList();
+
+    int Learned_count = 0, Decide_count = 0, Imp_count = 0;
+
+    while(!all_vars_assigned()) {
+        int variable = VSIDS_decide();
+        Decide_count += 1;
+        assign(variable);
+        auto conflict = two_watch_propogate(variable);
+
+        while(conflict_int != -1) {
+            VSIDS_conflict(conflict);
+            VSIDS_decay();
+            std::vector<int> Learned_c = Analyze_Conflict();
+            add_learned_clause_to(Learned_c);
+            Learned_count += 1;
+            int jump_status, var;
+            std::tie(jump_status, var) = Backjump(Imp_count);
+
+            if (jump_status == -1)
+                return -1;
+            assignment.push_back(var);
+
+            Restart();
+            conflict = two_watch_propogate(var);
+        }
+    }
+    return 0;
 }
 
 
-int SATSolverCDCL::CDCL() {
-    int decision_level = 0;
-    if (already_unsatisfied) // empty clause is unsatisfiable
-        return RetVal::r_unsatisfied;
 
-    // find existing top level conflicts
-    int unit_propagate_result = unit_propagate(decision_level);
-    if (unit_propagate_result == RetVal::r_unsatisfied)
-        return unit_propagate_result;
-
-    while (literal_count != assigned_literal_count) {
-        assign_literal(pick_branching_variable(), ++decision_level, -1);
-
-        while (true) {
-            unit_propagate_result = unit_propagate(decision_level);
-            if (unit_propagate_result == RetVal::r_unsatisfied) {
-                if (decision_level == 0)
-                    return unit_propagate_result;
-
-                decision_level = conflict_analysis_and_backtrack(decision_level);
-            } else
-                break;
+int SATSolverCDCL::bcp(int literal){
+    for(auto i = formula.size(); i--;){
+        if(std::find(formula[i].begin(), formula[i].end(), literal) != formula[i].end())
+            formula.erase(formula.begin() + i);
+        if(std::find(formula[i].begin(), formula[i].end(), -literal) != formula[i].end()) {
+            formula[i].erase(std::remove(formula[i].begin(), formula[i].end(), -literal), formula[i].end());
+            if(formula[i].empty())
+                return -1;
         }
     }
-    return RetVal::r_satisfied;
+    return 0;
+}
+
+int SATSolverCDCL::Unit_Propagation(){
+    int flag = 1;
+    int de = 0;
+    while(flag != 0) {
+        flag = 0;
+        for(std::vector<int> x: formula) {
+            if(x.size() == 1) {
+                int unit = x[0];
+                de = bcp(unit);
+                assignment.push_back(unit);
+                flag = 1;
+            }
+            if(de == -1)
+                return -1;
+            if(formula.empty())
+                return 0;
+        }
+    }
+    return 1;
 }
 
 
-int SATSolverCDCL::unit_propagate(int decision_level) {
-    bool unit_clause_found;
-    int false_count;
-    int unset_count;
-    int literal_index;
-    bool satisfied_flag;
-    int last_unset_literal = -1;
-    do {
-        unit_clause_found = false;
-        for (int i = 0; i < literal_list_per_clause.size(); i++) {
-            false_count = 0;
-            unset_count = 0;
-            satisfied_flag = false;
-            for (int j = 0; j < literal_list_per_clause[i].size(); j++) {
-                literal_index = literal_to_variable_index(literal_list_per_clause[i][j]);
-                if (literals[literal_index] == -1) {
-                    unset_count++;
-                    last_unset_literal = j; // store the index, may be needed later
-                } else if ((literals[literal_index] == 0 && literal_list_per_clause[i][j] > 0) ||
-                           (literals[literal_index] == 1 && literal_list_per_clause[i][j] < 0)) {
-                    false_count++;
-                } else {
-                    satisfied_flag = true;
-                    break;
-                }
-            }
-            if (satisfied_flag)
+void SATSolverCDCL::VSIDS_init() {
+    for(int x=-numl;x<=numl;x++)
+        counter[x] = 0.;
+
+    for(auto & i : formula){
+        for(int j : i){
+            counter[j]++;
+        }
+    }
+}
+
+void SATSolverCDCL::VSIDS_conflict(const std::vector<int>& conflictClause) {
+    for(int literal: conflictClause){
+        counter[literal]++;
+    }
+}
+
+void SATSolverCDCL::VSIDS_decay() {
+    for(int x=-numl; x<=numl;x++){
+        counter[x] = counter[x] * 0.95;
+    }
+}
+
+int SATSolverCDCL::VSIDS_decide() {
+    double max = 0;
+    int var = 0;
+    for(int x=-numl; x<=numl;x++){
+        if(counter[x] >= max &&
+        std::find(assignment.begin(), assignment.end(), -x) == assignment.end()
+        && std::find(assignment.begin(), assignment.end(), x) == assignment.end()){
+            max = counter[x];
+            var = x;
+        }
+    }
+    return var;
+}
+
+void SATSolverCDCL::assign(int variable){
+    decision.push_back(assignment.size());
+    assignment.push_back(variable);
+}
+
+bool SATSolverCDCL::all_vars_assigned(){
+    return assignment.size() >= numl;
+}
+
+std::vector<int> SATSolverCDCL::Analyze_Conflict(){
+    std::vector<int> learn = std::vector<int>();
+    for(auto x: decision){
+            learn.push_back(-assignment[x]);
+    }
+    return learn;
+}
+
+void SATSolverCDCL::create_watchList(){
+    int A, B;
+    for(int i = -numl; i<=numl;i++){
+        literal_watch[i] = std::vector<int>();
+    }
+    for(int i = 0; i<formula.size();i++) {
+        std::vector<int> newc = std::vector<int>();
+        int first = 0;
+        for(int j = 0; j<formula[i].size();j++){
+            if(std::find(assignment.begin(), assignment.end(), formula[i][j]) == assignment.end() && first == 0){
+                A = formula[i][j];
+                first = 1;
                 continue;
-
-            if (unset_count == 1) {
-                assign_literal(literal_list_per_clause[i][last_unset_literal], decision_level, i);
-                unit_clause_found = true;
+            }
+            if(std::find(assignment.begin(), assignment.end(), formula[i][j]) == assignment.end() && first == 1){
+                B = formula[i][j];
                 break;
             }
-            else if (false_count == literal_list_per_clause[i].size()) {
-                kappa_antecedent = i;
-                return RetVal::r_unsatisfied;
-            }
         }
-    } while (unit_clause_found);
-    kappa_antecedent = -1;
-    return RetVal::r_normal;
-}
-
-
-void SATSolverCDCL::assign_literal(int variable, int decision_level, int antecedent) {
-    int literal = literal_to_variable_index(variable);
-    int value = variable > 0;
-    literals[literal] = value;
-    literal_decision_level[literal] = decision_level;
-    literal_antecedent[literal] = antecedent;
-    literal_frequency[literal] = -1;
-    assigned_literal_count++;
-}
-
-
-void SATSolverCDCL::unassign_literal(int literal_index) {
-    literals[literal_index] = -1;
-    literal_decision_level[literal_index] = -1;
-    literal_antecedent[literal_index] = -1;
-    literal_frequency[literal_index] = original_literal_frequency[literal_index];
-    assigned_literal_count--;
-}
-
-
-int SATSolverCDCL::literal_to_variable_index(int variable) {
-    return (variable > 0) ? variable - 1 : -variable - 1;
-}
-
-
-int SATSolverCDCL::conflict_analysis_and_backtrack(int decision_level) {
-    std::vector<int> learnt_clause = literal_list_per_clause[kappa_antecedent];
-    int conflict_decision_level = decision_level;
-    int this_level_count;
-    int resolver_literal;
-    int literal_index;
-    do {
-        this_level_count = 0;
-        for (int i: learnt_clause) {
-            literal_index = literal_to_variable_index(i);
-            if (literal_decision_level[literal_index] == conflict_decision_level) {
-                this_level_count++;
-            }
-
-            if (literal_decision_level[literal_index] == conflict_decision_level &&
-                literal_antecedent[literal_index] != -1) {
-                resolver_literal = literal_index;
-            }
-        }
-        if (this_level_count == 1)
-            break;
-        learnt_clause = resolve(learnt_clause, resolver_literal);
-    } while (true);
-    literal_list_per_clause.push_back(learnt_clause);
-
-    for (int i: learnt_clause) {
-        literal_index = literal_to_variable_index(i);
-        int update = (i > 0) ? 1 : -1;
-        literal_polarity[literal_index] += update;
-        if (literal_frequency[literal_index] != -1) {
-            literal_frequency[literal_index]++;
-        }
-        original_literal_frequency[literal_index]++;
+        newc.push_back(A);
+        newc.push_back(B);
+        clauses_literal_watched.push_back(newc);
+        literal_watch[A].push_back(i);
+        literal_watch[B].push_back(i);
     }
-    clause_count++;
-    int backtracked_decision_level = 0;
-    for (int i: learnt_clause) {
-        literal_index = literal_to_variable_index(i);
-        int decision_level_here = literal_decision_level[literal_index];
-        // find the maximum decision level in the clause other than the conflict decision level
-        if (decision_level_here != conflict_decision_level && decision_level_here > backtracked_decision_level) {
-            backtracked_decision_level = decision_level_here;
+}
+
+int SATSolverCDCL::generateLuby(){
+    int tofill = lubySequence.size()+1;
+    if(isPowerOfTwo(tofill+1)){
+        lubySequence.push_back(luby_mult);
+        luby_mult *= 2;
+        luby_minu = tofill;
+    }
+    else {
+        lubySequence.push_back(lubySequence[tofill - luby_minu - 1]);
+    }
+    return lubySequence[tofill-1];
+}
+
+bool SATSolverCDCL::isPowerOfTwo(int n){
+    return (n && !(n & (n - 1)));
+}
+
+void SATSolverCDCL::reset_luby(){
+    lubySequence = std::vector<long>();
+    luby_mult = 1;
+    luby_minu = 0;
+}
+
+void SATSolverCDCL::Restart() {
+    conflict_before_restart +=1;
+    if(conflict_before_restart >= conflict_limit){
+        conflict_before_restart = 0;
+        conflict_limit = luby_base * generateLuby();
+
+        assignment = back;
+        decision = std::vector<int>();
+    }
+}
+
+
+std::vector<int> SATSolverCDCL::two_watch_propogate(int variable) {
+    conflict_int = 0;
+    std::vector<int> prop_list = std::vector<int>(1, variable);
+    while(!prop_list.empty()) {
+        variable = prop_list.back();
+        prop_list.pop_back();
+        for(auto riter = literal_watch[-variable].rbegin(); riter != literal_watch[-variable].rend(); ++riter){
+            auto affected_claus_num = *riter;
+            std::vector<int> affected_claus = formula[affected_claus_num];
+            int A = clauses_literal_watched[affected_claus_num][0];
+            int B = clauses_literal_watched[affected_claus_num][1];
+            int A_prev = A;
+            int B_prev = B;
+            int status, unit;
+            auto tmp1 = check_status(affected_claus, A, B);;
+            std::tie(status, A) = std::get<0>(tmp1);
+            std::tie(B, unit) = std::get<1>(tmp1);
+            if(status == 2) {
+                prop_list.push_back(unit);
+                assignment.push_back(unit);
+            }
+            else if(status == 3)
+                return affected_claus;
+            literal_watch[A_prev].erase(std::remove(literal_watch[A_prev].begin(), literal_watch[A_prev].end(), affected_claus_num), literal_watch[A_prev].end());
+            literal_watch[B_prev].erase(std::remove(literal_watch[B_prev].begin(), literal_watch[B_prev].end(), affected_claus_num), literal_watch[B_prev].end());
+            clauses_literal_watched[affected_claus_num][0] = A;
+            clauses_literal_watched[affected_claus_num][1] = B;
+            literal_watch[A].push_back(affected_claus_num);
+            literal_watch[B].push_back(affected_claus_num);
         }
     }
-    for (int i = 0; i < literals.size(); i++) {
-        if (literal_decision_level[i] > backtracked_decision_level) {
-            unassign_literal(i); // unassign all literals above the level we backtrack to
+    conflict_int = -1;
+    return {};
+}
+
+std::tuple<std::tuple<int, int>, std::tuple<int, int>> SATSolverCDCL::check_status(const std::vector<int>& clause,int A,int B) {
+    int unit = 0;
+    if (std::find(assignment.begin(), assignment.end(), A) != assignment.end() ||
+        std::find(assignment.begin(), assignment.end(), B) != assignment.end()) {
+        return {{1, A}, {B, unit}};
+    }
+    auto sym = std::vector<int>();
+    for (int literal: clause) {
+        if (std::find(assignment.begin(), assignment.end(), -literal) == assignment.end())
+            sym.push_back(literal);
+        if (std::find(assignment.begin(), assignment.end(), literal) != assignment.end()){
+            if (std::find(assignment.begin(), assignment.end(), -A) == assignment.end())
+                return {{1, A}, {literal, unit}};
+            return {{1, literal}, {B, unit}};
         }
     }
-    return backtracked_decision_level; // return the level we are at now
+    if (sym.size() == 1)
+        return {{2, A}, {B, sym[0]}};
+    if (sym.empty())
+        return {{3, A}, {B, unit}};
+    return {{4, sym[0]}, {sym[1], unit}};
 }
 
+std::pair<int,int> SATSolverCDCL::Backjump(int& Imp_count) {
+    Imp_count = Imp_count + assignment.size() - decision.size();
+    if(decision.empty())
+        return {-1, -1};
+    int dec_level = decision.back();
+    decision.pop_back();
+    int literal = assignment[dec_level];
+    assignment.erase(assignment.begin()+dec_level, assignment.end());
+    return {0, -literal};
+}
 
-std::vector<int> &SATSolverCDCL::resolve(std::vector<int> &input_clause, int literal) {
-    std::vector<int> second_input = literal_list_per_clause[literal_antecedent[literal]];
-    input_clause.insert(input_clause.end(), second_input.begin(), second_input.end());
-    for (int i = 0; i < input_clause.size(); i++) {
-        if (input_clause[i] == literal + 1 || input_clause[i] == -literal - 1) {
-            input_clause.erase(input_clause.begin() + i);
-            i--;
-        }
+int SATSolverCDCL::add_learned_clause_to(std::vector<int> Learned_c) {
+    if(Learned_c.empty())
+        return -1;
+    if(Learned_c.size() == 1) {
+        assignment.push_back(Learned_c[0]);
+        return 1;
     }
-    // remove duplicates from the result
-    sort(input_clause.begin(), input_clause.end());
-    input_clause.erase(unique(input_clause.begin(), input_clause.end()), input_clause.end());
-    return input_clause;
+    formula.push_back(Learned_c);
+    int i = formula.size() - 1;
+    std::vector<int> newc = std::vector<int>(2);
+    newc.push_back(Learned_c[0]);
+    newc.push_back(Learned_c[1]);
+    clauses_literal_watched.push_back(newc);
+    literal_watch[Learned_c[0]].push_back(i);
+    literal_watch[Learned_c[1]].push_back(i);
+    return 0;
 }
 
-int SATSolverCDCL::pick_branching_variable() {
-    std::uniform_int_distribution<int> choose_branch(1, 10);
-    std::uniform_int_distribution<int> choose_literal(0, literal_count - 1);
-    int random_value = choose_branch(generator);
-
-    bool too_many_attempts = false;
-    int attempt_counter = 0;
-    do {
-        if (random_value > 4 || assigned_literal_count < literal_count / 2 ||
-            too_many_attempts) {
-            pick_counter++;
-            if (pick_counter == 20 * literal_count) {
-                for (int i = 0; i < literals.size(); i++) {
-                    original_literal_frequency[i] /= 2;
-                    if (literal_frequency[i] != -1) {
-                        literal_frequency[i] /= 2;
-                    }
-                }
-                pick_counter = 0;
-            }
-            // get index of max element
-            int variable = std::distance(
-                    literal_frequency.begin(),
-                    std::max_element(literal_frequency.begin(), literal_frequency.end()));
-            if (literal_polarity[variable] >= 0) {
-                return variable + 1;
-            }
-            return -variable - 1;
-        } else {
-            while (attempt_counter < 10 * literal_count) {
-                int variable = choose_literal(generator);
-                if (literal_frequency[variable] != -1) {
-                    if (literal_polarity[variable] >= 0) {
-                        return variable + 1;
-                    }
-                    return -variable - 1;
-                }
-                attempt_counter++;
-            }
-            too_many_attempts = true;
-        }
-    } while (true);
-}
-
-bool SATSolverCDCL::solve() {
-    return CDCL() == r_satisfied;
-}

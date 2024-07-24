@@ -3,53 +3,72 @@
 
 #include "../../algorithms.h"
 #include <random>
+#include <chrono>
+#include <map>
 #include <algorithm>
-
-
-enum RetVal {
-    r_satisfied,   // the formula has been satisfied
-    r_unsatisfied, // the formula has been unsatisfied
-    r_normal       // the formula is unresolved so far
-};
 
 
 class SATSolverCDCL : public SAT{
 private:
-    /*
-     * 1 - assigned true
-     * 0 - assigned false
-     * -1 - unassigned
-     */
-    std::vector<int> literals;
-    std::vector<std::vector<int>> literal_list_per_clause;
-    std::vector<int> literal_frequency;
-    std::vector<int> literal_polarity;
-    std::vector<int> original_literal_frequency;
-    int literal_count;
-    int clause_count;
-    int kappa_antecedent; // antecedent of the conflict, kappa
-    std::vector<int> literal_decision_level;
-    std::vector<int> literal_antecedent;
-    int assigned_literal_count;
-    bool already_unsatisfied;
-    int pick_counter;
-    std::random_device random_generator;
-    std::mt19937 generator;
+    int numl{};
+    int numc{};
+    int conflict_int{};
+    std::vector<std::vector<int>> formula;
+    std::vector<int> assignment;
+    std::vector<int> back;
+    std::vector<int> decision;
+    std::map<int, double> counter;
 
-    int unit_propagate(int);
-    void assign_literal(int, int, int);
-    void unassign_literal(int);
-    static int literal_to_variable_index(int);
-    int conflict_analysis_and_backtrack(int);
-    std::vector<int> &resolve(std::vector<int> &,int);
-    int pick_branching_variable();
-    bool all_variables_assigned() const;
+    std::map<int, std::vector<int>> literal_watch;
+    std::vector<std::vector<int>> clauses_literal_watched;
+
+    std::vector<long> lubySequence;
+    int luby_mult{};
+    int luby_minu{};
+    long luby_base = 512;
+    int conflict_before_restart = 0;
+    int conflict_limit{};
 
 public:
-    SATSolverCDCL() : generator(random_generator()) {}
+    SATSolverCDCL() = default;
     void initialize(std::istream &in) override;
-    int CDCL();
     bool solve() override;
+    int Procedure();
+    int Unit_Propagation();
+
+    int bcp(int literal);
+
+    void VSIDS_init();
+
+    int VSIDS_decide();
+
+    void VSIDS_decay();
+
+    void VSIDS_conflict(const std::vector<int> &conflictClause);
+
+    void assign(int variable);
+
+    bool all_vars_assigned();
+
+    std::vector<int> Analyze_Conflict();
+
+    void create_watchList();
+
+    void Restart();
+
+    std::tuple<std::tuple<int, int>, std::tuple<int, int>> check_status(const std::vector<int> &clause, int A, int B);
+
+    std::vector<int> two_watch_propogate(int variable);
+
+    std::pair<int,int> Backjump(int &Imp_count);
+
+    int add_learned_clause_to(std::vector<int> Learned_c);
+
+    int generateLuby();
+
+    void reset_luby();
+
+    static bool isPowerOfTwo(int n);
 };
 
 #endif //SATMPI_CDCL_H
