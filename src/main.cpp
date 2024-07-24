@@ -11,13 +11,11 @@
 #include "algorithms/Sequ/DP.h"
 #include "algorithms/Paral/pBrute.h"
 #include "algorithms/Paral/pDPLL.h"
-#include <chrono>
 #include <cxxopts.hpp>
 #include <iostream>
 #include <fstream>
 
 int main(int argc, char** argv){
-    double elapsed_time = - MPI_Wtime();
     cxxopts::Options options("SAT_Solver_MPI", "Parallel SAT Solver");
     options.add_options() ("v,verbose", "Enable debug logging", cxxopts::value<bool>()->default_value("false"))
                             ("a,algorithm", "set algorithm to be used", cxxopts::value<std::string>()->default_value("dpll"))
@@ -35,6 +33,7 @@ int main(int argc, char** argv){
     int world_rank = 0;
     int world_size = 1;
     MPI_Init(&argc, &argv);
+    double elapsed_time = - MPI_Wtime();
     MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
     MPI_Comm_size(MPI_COMM_WORLD, &world_size);
     SAT* solver;
@@ -77,11 +76,11 @@ int main(int argc, char** argv){
     if(world_rank==0)
         std::cout << results << std::endl;
     if(init){
+        elapsed_time += MPI_Wtime();
         MPI_Finalize();
     }
 
     if(world_rank == 0){
-        elapsed_time += MPI_Wtime();
         std::cout << "elapsed time in s: " << elapsed_time << std::endl;
     }
 }
