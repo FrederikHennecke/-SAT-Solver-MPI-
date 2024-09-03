@@ -26,6 +26,7 @@ set(SAT_SOURCE
         src/algorithms/Paral/pBrute.cpp
         src/algorithms/Paral/pDPLL.h
         src/algorithms/Paral/pDPLL.cpp
+        src/algorithms/Paral/pDP.cpp
 )
 set(SAT_LIBRARIES_DIR
         libs
@@ -65,7 +66,7 @@ target_link_libraries(${SAT_PROJECT_NAME}  cxxopts::cxxopts)
 target_link_libraries(${SAT_PROJECT_NAME}  MPI::MPI_CXX)
 
 
-if(0)
+if(1)
     include(FetchContent)
     FetchContent_Declare(
         googletest
@@ -112,6 +113,7 @@ if(0)
                 src/algorithms/Paral/algos.h
                 src/algorithms/Paral/pBrute.cpp
                 src/algorithms/Paral/pDPLL.cpp
+                src/algorithms/Paral/pDP.cpp
                 test/unitTest.cpp
             LIBRARIES
                 OpenMP::OpenMP_CXX

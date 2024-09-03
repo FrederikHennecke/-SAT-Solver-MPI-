@@ -39,10 +39,11 @@ int main(int argc, char** argv){
     SAT* solver;
     if(result["a"].as<std::string>() == "dp"){
         solver = new SATSolverDP();
-    }   
-    else if(result["a"].as<std::string>() == "dpll"){
-        solver = new SATSolverDPLL();
-    }
+    }  
+    else if(result["a"].as<std::string>() == "dpp"){
+        isParallel = true;
+        solver = new SATSolverDPLLP();
+    } 
     else if(result["a"].as<std::string>() == "cdcl"){
         solver = new SATSolverCDCL();
     }
@@ -52,7 +53,11 @@ int main(int argc, char** argv){
     else if(result["a"].as<std::string>() == "brutep") {
         isParallel = true;
         solver = new SATSolverBruteP();
-    } else if(result["a"].as<std::string>() == "dpllp") {
+    } 
+    else if(result["a"].as<std::string>() == "dpll"){
+        solver = new SATSolverDPLL();
+    }
+    else if(result["a"].as<std::string>() == "dpllp") {
         isParallel = true;
         if(std::bitset<32>(world_size).count() != 1 && world_size>=2){
             std::cout << "world_size has to be a power of 2" << std::endl;

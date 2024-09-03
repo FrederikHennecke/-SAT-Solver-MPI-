@@ -25,7 +25,7 @@ for file in "$TARGET_DIR"/*; do
 done
 
 inputs=(
-  "../test/data4/40bits_10.dimacs.cnf"
+  "../test/data/input_8_7.txt"
 )
 
 #inputs=( 
@@ -41,7 +41,7 @@ inputs=(
 #  "../test/data4/48bits_13.dimacs.cnf" 
 #  "../test/data4/48bits_14.dimacs.cnf" )
 
-algos=( "cdcl" "dpll" ) # "brute" "dp" "dpll" "brutep" "dpllp" 
+algos=( "dpll" ) # "brute" "dp" "dpll" "brutep" "dpllp" 
 
 #mpirun --bind-to core --map-by core  ./SATMPI -a dpll -f ../test/data/input_1_1.txt
 #mpirun --bind-to core --map-by core  ./test_with_libs

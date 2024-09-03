@@ -17,8 +17,8 @@ mkdir -p build && cd build
 SCOREP_WRAPPER=off cmake .. -DCMAKE_C_COMPILER=scorep-gcc -DCMAKE_CXX_COMPILER=scorep-g++
 make
 
-algos=( "brute" ) # "brute" "dp" "dpll" "brutep" "dpllp" 
-inputs=( "../test/data/input_5_6.txt" ) #"../test/data/input_2_2.txt" "../test/data/input_3_3.txt" "../test/data/input_3_5.txt"
+algos=( "dp" "cdcl") # "brute" "dp" "dpll" "brutep" "dpllp" "dpp"
+inputs=( "../test/data/input_8_7.txt" ) #"../test/data/input_2_2.txt" "../test/data/input_3_3.txt" "../test/data/input_3_5.txt"
 
 for value in "${algos[@]}" 
 do

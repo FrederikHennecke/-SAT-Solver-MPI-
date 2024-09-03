@@ -57,8 +57,11 @@ bool SATSolverDPLLP::solve(){
             MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
         }
     }
-	// TODO synchronize solutions
-    return tmp;
+	// synchronize solutions
+    int global_sum = 0;
+    MPI_Reduce(&tmp, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
+
+    return (bool) global_sum;
 }
 
 /*

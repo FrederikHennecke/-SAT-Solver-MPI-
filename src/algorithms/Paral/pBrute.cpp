@@ -106,7 +106,11 @@ bool SATSolverBruteP::solve() {
                 binnum[i] = false;
         }
     }
-    return isfinished;
+
+    int global_sum = 0;
+    MPI_Reduce(&isfinished, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
+
+    return (bool) global_sum;
 }
 
 /*
