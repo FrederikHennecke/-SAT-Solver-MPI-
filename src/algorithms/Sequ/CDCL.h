@@ -2,10 +2,6 @@
 #define SATMPI_CDCL_H
 
 #include "../../algorithms.h"
-#include <random>
-#include <chrono>
-#include <map>
-#include <algorithm>
 
 
 class SATSolverCDCL : public SAT{

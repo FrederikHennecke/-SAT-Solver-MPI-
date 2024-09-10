@@ -1,7 +1,3 @@
-#include <vector>
-#include <iostream>
-#include <random>
-#include <algorithm>
 #include "CDCL.h"
 
 void SATSolverCDCL::initialize(std::istream &in) {

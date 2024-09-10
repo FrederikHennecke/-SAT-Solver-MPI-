@@ -26,7 +26,10 @@ set(SAT_SOURCE
         src/algorithms/Paral/pBrute.cpp
         src/algorithms/Paral/pDPLL.h
         src/algorithms/Paral/pDPLL.cpp
+        src/algorithms/Paral/pDP.h
         src/algorithms/Paral/pDP.cpp
+        src/algorithms/Paral/pCDCL.h
+        src/algorithms/Paral/pCDCL.cpp
 )
 set(SAT_LIBRARIES_DIR
         libs
@@ -114,6 +117,7 @@ if(1)
                 src/algorithms/Paral/pBrute.cpp
                 src/algorithms/Paral/pDPLL.cpp
                 src/algorithms/Paral/pDP.cpp
+                src/algorithms/Paral/pCDCL.cpp
                 test/unitTest.cpp
             LIBRARIES
                 OpenMP::OpenMP_CXX

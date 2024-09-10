@@ -4,16 +4,7 @@
 
 
 #include "main.h"
-#include <bitset>
-#include "algorithms/Sequ/DPLL.h"
-#include "algorithms/Sequ/CDCL.h"
-#include "algorithms/Sequ/bruteforce.h"
-#include "algorithms/Sequ/DP.h"
-#include "algorithms/Paral/pBrute.h"
-#include "algorithms/Paral/pDPLL.h"
-#include <cxxopts.hpp>
-#include <iostream>
-#include <fstream>
+#include "algorithms/Paral/pDP.h"
 
 int main(int argc, char** argv){
     cxxopts::Options options("SAT_Solver_MPI", "Parallel SAT Solver");
@@ -42,7 +33,7 @@ int main(int argc, char** argv){
     }  
     else if(result["a"].as<std::string>() == "dpp"){
         isParallel = true;
-        solver = new SATSolverDPLLP();
+        solver = new SATSolverDPP();
     } 
     else if(result["a"].as<std::string>() == "cdcl"){
         solver = new SATSolverCDCL();
@@ -53,7 +44,11 @@ int main(int argc, char** argv){
     else if(result["a"].as<std::string>() == "brutep") {
         isParallel = true;
         solver = new SATSolverBruteP();
-    } 
+    }
+    else if(result["a"].as<std::string>() == "cdclp") {
+        isParallel = true;
+        solver = new SATSolverCDCLP();
+    }
     else if(result["a"].as<std::string>() == "dpll"){
         solver = new SATSolverDPLL();
     }

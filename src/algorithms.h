@@ -3,6 +3,9 @@
 #include <algorithm>
 #include "iostream"
 #include <cmath>
+#include <random>
+#include <chrono>
+#include <map>
 #pragma once
 
 class SAT{
