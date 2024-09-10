@@ -7,6 +7,8 @@ class SATSolverCDCLP : public SAT{
 private:
     int numl{};
     int numc{};
+    int world_size{};
+    int world_rank{};
     int conflict_int{};
     std::vector<std::vector<int>> formula;
     std::vector<int> assignment;
@@ -23,6 +25,10 @@ private:
     long luby_base = 512;
     int conflict_before_restart = 0;
     int conflict_limit{};
+
+    int flag{};
+    MPI_Request request{}, recv_request{};
+    int stopSignal{};
 
 public:
     SATSolverCDCLP() = default;
@@ -64,6 +70,8 @@ public:
     void reset_luby();
 
     static bool isPowerOfTwo(int n);
+
+    int VSIDS_partition();
 };
 
 #endif //SATMPI_CDCLP_H

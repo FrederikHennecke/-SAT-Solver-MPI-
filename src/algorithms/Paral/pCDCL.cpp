@@ -1,6 +1,8 @@
 #include "pCDCL.h"
 
 void SATSolverCDCLP::initialize(std::istream &in) {
+    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
     while (!in.eof()) {
         std::string s;
         in >> s;
@@ -31,26 +33,49 @@ void SATSolverCDCLP::initialize(std::istream &in) {
 
     reset_luby();
     conflict_limit = luby_base * generateLuby();
+
+    // Nonblocking receive
+    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
 }
 
 bool SATSolverCDCLP::solve(){
-    return Procedure() != -1;
+    int tmp = Procedure();
+    for(int i = 0; i < world_size; i++) {
+        if(i != world_rank) {
+            // Sending stop signal to all the other processes
+            MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
+        }
+    }
+    // synchronize solutions
+    int global_sum = 0;
+    MPI_Reduce(&tmp, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
+
+    return ((global_sum/world_size) != -1);
 }
 
 int SATSolverCDCLP::Procedure(){
     if(Unit_Propagation()==-1){
         return -1;
     }
-    back = assignment;
+
+
     VSIDS_init();
     create_watchList();
 
-    int Learned_count = 0, Decide_count = 0, Imp_count = 0;
+    assign(VSIDS_partition());
+    back = assignment;
 
+    int Learned_count = 0, Decide_count = 0, Imp_count = 0;
     while(!all_vars_assigned()) {
+        MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
+        if (flag) {
+            return flag;
+        }
+
         int variable = VSIDS_decide();
         Decide_count += 1;
-        assign(variable);
+        if(Decide_count != 1)
+            assign(variable);
         auto conflict = two_watch_propogate(variable);
 
         while(conflict_int != -1) {
@@ -145,6 +170,23 @@ int SATSolverCDCLP::VSIDS_decide() {
         }
     }
     return var;
+}
+
+int SATSolverCDCLP::VSIDS_partition() {
+    std::vector<int> validIndices;
+
+    for (int i=-numl; i<=numl;i++) {
+        if (std::find(assignment.begin(), assignment.end(), -i) == assignment.end()
+            && std::find(assignment.begin(), assignment.end(), i) == assignment.end()) {
+            validIndices.push_back(i);
+        }
+    }
+
+    std::sort(validIndices.begin(), validIndices.end(), [&](int a, int b) {
+        return counter[a] > counter[b];
+    });
+
+    return validIndices[(std::min(world_rank, (int)validIndices.size()))- 1]; // nth largest means 1-based index
 }
 
 void SATSolverCDCLP::assign(int variable){

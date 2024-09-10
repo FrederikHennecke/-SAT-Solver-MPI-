@@ -4,6 +4,7 @@
 
 
 #include "unitTest.h"
+#include "../src/algorithms/Paral/pCDCL.h"
 
 
 TEST(Solver, Bruteforce){
@@ -73,6 +74,21 @@ TEST(Solver, CDCL){
         solver->initialize(in);
         EXPECT_EQ(solver->solve(), (bool)b);
     }
+}
+
+TEST(Solver, pCDCL){
+    MPI_Init(nullptr, nullptr);
+    std::string path;
+    bool b;
+    std::ifstream myfile("../test/data/filepath.txt");
+    while (myfile >> path >> b){
+        std::cout << path << " " << (bool)b << std::endl;
+        std::ifstream in(path);
+        SAT* solver = new SATSolverCDCLP;
+        solver->initialize(in);
+        EXPECT_EQ(solver->solve(), (bool)b);
+    }
+    MPI_Finalize();
 }
 
 TEST(Solver, CDCL_all){
