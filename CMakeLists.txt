@@ -31,6 +31,9 @@ set(SAT_SOURCE
         src/algorithms/Paral/pCDCL.h
         src/algorithms/Paral/pCDCL.cpp
 )
+
+set( CMAKE_CXX_FLAGS_DEBUG_INIT "-fstack-protector" )
+
 set(SAT_LIBRARIES_DIR
         libs
 )

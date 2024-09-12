@@ -40,22 +40,23 @@ void SATSolverCDCLP::initialize(std::istream &in) {
 
 bool SATSolverCDCLP::solve(){
     int tmp = Procedure();
-    for(int i = 0; i < world_size; i++) {
+    for(int i = 0; i < world_size && tmp; i++) {
         if(i != world_rank) {
             // Sending stop signal to all the other processes
             MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
         }
     }
     // synchronize solutions
+    MPI_Barrier(MPI_COMM_WORLD);
     int global_sum = 0;
     MPI_Reduce(&tmp, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
 
-    return ((global_sum/world_size) != -1);
+    return global_sum;
 }
 
 int SATSolverCDCLP::Procedure(){
     if(Unit_Propagation()==-1){
-        return -1;
+        return 0;
     }
 
 
@@ -88,14 +89,14 @@ int SATSolverCDCLP::Procedure(){
             std::tie(jump_status, var) = Backjump(Imp_count);
 
             if (jump_status == -1)
-                return -1;
+                return 0;
             assignment.push_back(var);
 
             Restart();
             conflict = two_watch_propogate(var);
         }
     }
-    return 0;
+    return 1;
 }
 
 
@@ -276,6 +277,8 @@ std::vector<int> SATSolverCDCLP::two_watch_propogate(int variable) {
         prop_list.pop_back();
         for(auto riter = literal_watch[-variable].rbegin(); riter != literal_watch[-variable].rend(); ++riter){
             auto affected_claus_num = *riter;
+            if(affected_claus_num>=formula.size())
+                return {};
             std::vector<int> affected_claus = formula[affected_claus_num];
             int A = clauses_literal_watched[affected_claus_num][0];
             int B = clauses_literal_watched[affected_claus_num][1];
