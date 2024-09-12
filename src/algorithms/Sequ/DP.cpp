@@ -19,12 +19,12 @@ void SATSolverDP::initialize(std::istream &in) {
     formula = std::vector<std::vector<int>>(numc);
     int num;
     for(int c = 0; c < numc; c++){
-        formula[c] = std::vector<int>(numl, 0);
+        formula[c] = std::vector<int>();
         for(int l = 0; l < numl; l++){
             in >> num;
-            formula[c][l] = num;
             if(num==0)
                 break;
+            formula[c].push_back(num);
         }
     }
     formula[formula.size()-1].push_back(0);
@@ -45,9 +45,7 @@ void SATSolverDP::initialize(std::istream &in) {
 int SATSolverDP::DP_Procedure(){
 
     Unit_Propagation();
-
     Eliminate_Not_CNF();
-
     Pure_Lit_Elim();
 
     //stopping conditions
