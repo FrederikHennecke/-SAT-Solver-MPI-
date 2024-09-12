@@ -70,7 +70,7 @@ int SATSolverDPP::DP_Procedure(){
 
     //DP-Procedure
 
-    int choosen_clause = std::min((int)formula.size(), world_rank);
+    int choosen_clause = std::min((int)formula.size()-1, world_rank);
     int lit = formula.at(choosen_clause).at(0);
 
     unsigned long original_size = formula.size();
@@ -208,12 +208,13 @@ int SATSolverDPP::Contains(std::vector<int>& v, int i){
 
 bool SATSolverDPP::solve() {
     int tmp = DP_Procedure();
-    for(int i = 0; i < world_size; i++) {
+    for(int i = 0; i < world_size && tmp; i++) {
         if(i != world_rank) {
             // Sending stop signal to all the other processes
             MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
         }
     }
+    MPI_Barrier(MPI_COMM_WORLD);
 	// synchronize solutions
     int global_sum = 0;
     MPI_Reduce(&tmp, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
