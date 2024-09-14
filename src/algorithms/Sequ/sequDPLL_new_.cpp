@@ -34,7 +34,7 @@ int SequDPLL(int *formula, int numc, int numl){
 	
 	//create assignment vector
 	std::vector<short> assignment(numl, 0);
-		
+	
 	//start DPLL-algorithm
 	return DPLL_Procedure(vec, assignment);
 }
@@ -51,11 +51,10 @@ int SequDPLL(int *formula, int numc, int numl){
 int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment){	
 	
 	Assignment_Check(formula, assignment);
-
+        
 	Unit_Propagation(formula, assignment);
 
 	Pure_Lit_Elim(formula, assignment);	
-
 
 	//stopping condition
 	if(formula.empty())
@@ -74,7 +73,7 @@ int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> a
 		if(!assignment[i])
 			break;
 	}
-		
+
 	//set next variable to true and start next recursion-step
 	assignment[pos] = 1;
 	if(DPLL_Procedure(formula, assignment))
@@ -105,7 +104,7 @@ void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<shor
 				for(unsigned long i = 0; i < formula[c].size(); i++){
 					if(formula[c][i] == (short) (l + 1) * -1){
 						formula[c].erase(formula[c].begin() + i);
-						break;
+						i--;
 					}
 				}
 			}
@@ -113,7 +112,7 @@ void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<shor
 				for(unsigned long i = 0; i < formula[c].size(); i++){
 					if(formula[c][i] == (short) l + 1){
 						formula[c].erase(formula[c].begin() + i);
-						break;
+						i--;
 					}
 				}
 			}	
@@ -136,7 +135,6 @@ void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<shor
 		//chedk for unit clause
 		lit = 0;
 		if(formula[c].size() == 1){
-		        printf("Unit: %d\n", c);
 			lit = formula[c][0];
 		}
 		if(lit > 0)
@@ -155,7 +153,7 @@ void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<shor
 					for(unsigned long l = 0; l < formula[k].size(); l++){
 						if(formula[k][l] == lit * -1){
 							formula[k].erase(formula[k].begin() + l);
-							break;
+							l--;
 						}
 					}
 				}	
