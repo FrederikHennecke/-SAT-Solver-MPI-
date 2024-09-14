@@ -14,8 +14,8 @@ private:
     int world_size{};
     int world_rank{};
     MPI_Win win{};
-    std::vector<std::vector<short>> formula;
-    std::vector<short> assignment;
+    std::vector<std::vector<short>> _formula;
+    std::vector<short> _assignment;
 
     int flag{};
     MPI_Request request{}, recv_request{};
@@ -24,12 +24,11 @@ private:
 public:
     SATSolverDPLLP() = default;
     void initialize(std::istream &in) override;
-    void print_assignment();
     bool solve() override;
-    int DPLL_Procedure();
-    void Assignment_Check();
-    void Unit_Propagation();
-    void Pure_Lit_Elim();
+    int DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment);
+    void Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment);
+    void Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<short>& assignmen);
+    void Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment);
     int Contains(std::vector<short> vec, short i);
 };
 

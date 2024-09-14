@@ -1,15 +1,5 @@
 #include"pDPLL.h"
 
-void SATSolverDPLLP::print_assignment(){
-	std::cout << world_rank << "assignment: \n";
-	for(int i=0;i<assignment.size();i++){
-		std::cout << assignment[i] << " ";
-	}
-	std::cout << "\n";
-}
-
-
-
 void SATSolverDPLLP::initialize(std::istream &in) {
     while (!in.eof()) {
         std::string s;
@@ -21,27 +11,27 @@ void SATSolverDPLLP::initialize(std::istream &in) {
 	in >> numl;
     in >> numc;
 
-    formula = std::vector<std::vector<short>>(numc);
+    _formula = std::vector<std::vector<short>>(numc);
     short num;
     for(int c = 0; c < numc; c++){
-        formula[c] = std::vector<short>();
+        _formula[c] = std::vector<short>();
         for(int l = 0; l < numl; l++){
             in >> num;
 			if(num==0)
                 break;
-            formula[c].push_back(num);
+            _formula[c].push_back(num);
         }
     }
 	MPI_Comm_size(MPI_COMM_WORLD, &world_size);
     MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
 
-	assignment = std::vector<short>(numl, 0);
+	_assignment = std::vector<short>(numl, 0);
 	int tmp = world_rank;
 	int i = 0;
 	do{
         bool b = tmp&1;
         tmp = tmp >> 1;
-		assignment[i] = b ? 1 : -1;
+		_assignment[i] = b ? 1 : -1;
 		i++;
     }while(tmp!=0);
 
@@ -50,7 +40,7 @@ void SATSolverDPLLP::initialize(std::istream &in) {
 }
 
 bool SATSolverDPLLP::solve(){
-	int tmp = DPLL_Procedure();
+	int tmp = DPLL_Procedure(_formula, _assignment);
     for(int i = 0; i < world_size; i++) {
         if(i != world_rank) {
             // Sending stop signal to all the other processes
@@ -71,18 +61,18 @@ bool SATSolverDPLLP::solve(){
  *assignment is vector of current assignment of variables
  *return 1 if satisfiable, 0 if not
  */
-int SATSolverDPLLP::DPLL_Procedure(){
+int SATSolverDPLLP::DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment){
 
 	MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
     if (flag) {
         return flag;
     }
 	
-	Assignment_Check();
+	Assignment_Check(formula, assignment);
 
-	Unit_Propagation();
+	Unit_Propagation(formula, assignment);
 
-	Pure_Lit_Elim();	
+	Pure_Lit_Elim(formula, assignment);	
 
 	//stopping condition
 	if(formula.empty())
@@ -104,12 +94,12 @@ int SATSolverDPLLP::DPLL_Procedure(){
 		
 	//set next variable to true and start next recursion-step
 	assignment[pos] = 1;
-	if(DPLL_Procedure())
+	if(DPLL_Procedure(formula, assignment))
 		return 1;
 		
 	//set next variable to false and start next recursion-step
 	assignment[pos] = -1;
-	return DPLL_Procedure();
+	return DPLL_Procedure(formula, assignment);
 }
 
 
@@ -120,7 +110,7 @@ int SATSolverDPLLP::DPLL_Procedure(){
  *formula is vector of clause-vectors
  *assignment is vector of current assignment of variables
  */
-void SATSolverDPLLP::Assignment_Check(){
+void SATSolverDPLLP::Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment){
 
 	for(unsigned long l = 0; l < assignment.size(); l++){
 		for(unsigned long c = 0; assignment[l] && c < formula.size(); c++){
@@ -132,7 +122,7 @@ void SATSolverDPLLP::Assignment_Check(){
 				for(unsigned long i = 0; i < formula[c].size(); i++){
 					if(formula[c][i] == (short) (l + 1) * -1){
 						formula[c].erase(formula[c].begin() + i);
-						break;
+						i--;
 					}
 				}
 			}
@@ -140,7 +130,7 @@ void SATSolverDPLLP::Assignment_Check(){
 				for(unsigned long i = 0; i < formula[c].size(); i++){
 					if(formula[c][i] == (short) l + 1){
 						formula[c].erase(formula[c].begin() + i);
-						break;
+						i--;
 					}
 				}
 			}	
@@ -155,7 +145,7 @@ void SATSolverDPLLP::Assignment_Check(){
  *formula is vector of clause-vectors
  *assignment is vector of current assignment of variables
  */
-void SATSolverDPLLP::Unit_Propagation(){
+void SATSolverDPLLP::Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
 	
 	short lit;
 	for(unsigned long c = 0; c < formula.size(); c++){
@@ -179,7 +169,7 @@ void SATSolverDPLLP::Unit_Propagation(){
 					for(unsigned long l = 0; l < formula[k].size(); l++){
 						if(formula[k][l] == lit * -1){
 							formula[k].erase(formula[k].begin() + l);
-							break;
+							l--;
 						}
 					}
 				}	
@@ -196,7 +186,7 @@ void SATSolverDPLLP::Unit_Propagation(){
  *formula is vector of clause-vectors
  *assignment is vector of current assignment of variables
  */
-void SATSolverDPLLP::Pure_Lit_Elim(){
+void SATSolverDPLLP::Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
 
 	short pos_check, neg_check, lit;
 	for(unsigned long l = 0; l < assignment.size(); l++){
