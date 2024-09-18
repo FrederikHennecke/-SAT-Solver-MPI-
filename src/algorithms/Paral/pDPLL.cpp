@@ -27,13 +27,11 @@ void SATSolverDPLLP::initialize(std::istream &in) {
 
 	_assignment = std::vector<short>(numl, 0);
 	int tmp = world_rank;
-	int i = 0;
-	do{
-        bool b = tmp&1;
-        tmp = tmp >> 1;
+	for(int i=0;i<log2(world_size);i++){
+		bool b = tmp&1;
 		_assignment[i] = b ? 1 : -1;
-		i++;
-    }while(tmp!=0);
+		tmp = tmp >> 1;
+	}
 
 	// Nonblocking receive
     MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
@@ -41,12 +39,13 @@ void SATSolverDPLLP::initialize(std::istream &in) {
 
 bool SATSolverDPLLP::solve(){
 	int tmp = DPLL_Procedure(_formula, _assignment);
-    for(int i = 0; i < world_size; i++) {
+    for(int i = 0; i < world_size && tmp; i++) {
         if(i != world_rank) {
             // Sending stop signal to all the other processes
             MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
         }
     }
+	MPI_Barrier(MPI_COMM_WORLD);
 	// synchronize solutions
     int global_sum = 0;
     MPI_Reduce(&tmp, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
@@ -62,6 +61,9 @@ bool SATSolverDPLLP::solve(){
  *return 1 if satisfiable, 0 if not
  */
 int SATSolverDPLLP::DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment){
+
+	// std::cout << "world_rank: " << world_rank << "\t formula.size: " << formula.size() << std::endl;
+
 
 	MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
     if (flag) {
@@ -84,8 +86,8 @@ int SATSolverDPLLP::DPLL_Procedure(std::vector<std::vector<short>> formula, std:
 	
 	//DPLL procedure
 	//check which variable has to be assigned next
-	int pos = 0;
-	for(unsigned long i = 0; i < assignment.size(); i++){
+	int pos = (int) log2(world_size);
+	for(unsigned long i = pos; i < assignment.size(); i++){
 		if(assignment[i])
 			pos++;
 		if(!assignment[i])

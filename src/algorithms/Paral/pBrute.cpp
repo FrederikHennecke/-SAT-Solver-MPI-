@@ -45,8 +45,23 @@ void SATSolverBruteP::initialize(std::istream &in) {
         }
     }
 
+    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
+}
 
-    isfinished = false;
+bool SATSolverBruteP::solve() {
+    bool tmp = procedure();
+    for(int i = 0; i < world_size && tmp; i++) {
+        if(i != world_rank) {
+            // Sending stop signal to all the other processes
+            MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
+        }
+    }
+	MPI_Barrier(MPI_COMM_WORLD);
+	// synchronize solutions
+    int global_sum = 0;
+    MPI_Reduce(&tmp, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
+
+    return (bool) global_sum;
 }
 
 /*
@@ -56,15 +71,9 @@ void SATSolverBruteP::initialize(std::istream &in) {
  *numc is number of clauses and numl is number of literals (dimensions of array)
  *return 1 if satisfiable, 0 if not
  */
-bool SATSolverBruteP::solve() {
+bool SATSolverBruteP::procedure() {
     //create array for assignment of variables and set all of them to false
     std::vector<bool> binnum = std::vector<bool>(numl, false);
-
-    // Nonblocking receive
-    int flag = 0;
-    MPI_Request request, recv_request;
-    int stopSignal;
-    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
     
     //check every binary number from 0 to 2^numl - 1, if it satisfies the formula
     unsigned long long n = pow(2, numl); // 65536
@@ -86,13 +95,6 @@ bool SATSolverBruteP::solve() {
         }
 
         if(mpi(binnum)){
-            isfinished = true;
-            for(int i = 0; i < world_size; i++) {
-                if(i != world_rank) {
-                    // Sending stop signal to all the other processes
-                    MPI_Isend(&isfinished, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
-                }
-            }
             return true;
         }
 
@@ -106,11 +108,7 @@ bool SATSolverBruteP::solve() {
                 binnum[i] = false;
         }
     }
-
-    int global_sum = 0;
-    MPI_Reduce(&isfinished, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
-
-    return (bool) global_sum;
+    return (bool) false;
 }
 
 /*
