@@ -1,5 +1,11 @@
 #include "DPLL.h"
 
+/**
+ * Initializes the SAT solver with a CNF (Conjunctive Normal Form) formula from an input stream.
+ * @param in Input stream containing the CNF formula in DIMACS format. The stream is expected
+ *           to contain a header line with the keyword "cnf" followed by the number of literals
+ *           and clauses, and then the clauses themselves.
+ */
 void SATSolverDPLL::initialize(std::istream &in) {
     while (!in.eof()) {
         std::string s;
@@ -25,18 +31,18 @@ void SATSolverDPLL::initialize(std::istream &in) {
     _assignment = std::vector<short>(numl, 0);
 }
 
+/**
+ * starts the DPLL procedure
+ * @return if its true or false
+ */
 bool SATSolverDPLL::solve(){
     return (bool) DPLL_Procedure(_formula, _assignment);
 }
 
-
-
-/*
- *SAT-solver using the Davis-Putnam-Logemann-Loveland-algorithm (DPLL)
- *sequential
- *formula is vector of clause vectors
- *assignment is vector of current assignment of variables
- *return 1 if satisfiable, 0 if not
+/**
+ * Solver using the DPLL algorithm
+ * @param formula vector, assignment vector of variables
+ * @return if its true or false
  */
 int SATSolverDPLL::DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment){
 
@@ -74,13 +80,9 @@ int SATSolverDPLL::DPLL_Procedure(std::vector<std::vector<short>> formula, std::
     return DPLL_Procedure(formula, assignment);
 }
 
-
-
-/*
- *checks which clause is true and which literal is false with current assignment
- *deletes claues which are true and literals which are false
- *formula is vector of clause-vectors
- *assignment is vector of current assignment of variables
+/**
+ * eliminates clauses, which are true, and literals, which are false, with current assignment of variables
+ * @param formula vector, assignment vector of variables
  */
 void SATSolverDPLL::Assignment_Check(std::vector<std::vector<short>>& formula, std::vector<short> assignment){
 
@@ -113,10 +115,9 @@ void SATSolverDPLL::Assignment_Check(std::vector<std::vector<short>>& formula, s
 
 
 
-/*
- *checks for unit-clauses, if found, sets variable to true/false and propagates
- *formula is vector of clause-vectors
- *assignment is vector of current assignment of variables
+/**
+ * checks for unit clauses and eliminates occurences of unit clause
+ * @param formula vector, assignment vector of variables
  */
 void SATSolverDPLL::Unit_Propagation(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
 
@@ -155,10 +156,9 @@ void SATSolverDPLL::Unit_Propagation(std::vector<std::vector<short>>& formula, s
 
 
 
-/*
- *checks for pure literals, sets it to true/false and propagates
- *formula is vector of clause-vectors
- *assignment is vector of current assignment of variables
+/**
+ * eliminates clauses not in proper CNF
+ * @param formula vector, assignment vector of variables
  */
 void SATSolverDPLL::Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
 
@@ -200,9 +200,10 @@ void SATSolverDPLL::Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std:
 
 
 
-/*
- *checks, if vector (formula or clause) contains int i
- *returns 1 if array contains i, else 0
+/**
+ * checks, if vector contains integer
+ * @param vec vector, i integer
+ * @return true, if i is in v, else false
  */
 int SATSolverDPLL::Contains(std::vector<short> vec, short i){
     for(unsigned long j = 0; j < vec.size(); j++){
