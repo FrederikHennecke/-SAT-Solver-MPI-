@@ -1,17 +1,11 @@
-//
-// Created by Frederik on 27.05.2024.
-//
-
 #include <iostream>
 #include "bruteforce.h"
-/*
- *Author: Pascal Brockmann
- *Date: 09.06.2024
- *initiator-function for a SAT-solver bruteforce algorithm
- *initiates the brute-force-procedure
- *formula is pointer to formula-array
- *numc is number of clauses, numl is number of literals (dimensions of array)
- *return 1 if satisfiable, 0 if not
+
+/**
+ * Initializes the SAT solver with a CNF (Conjunctive Normal Form) formula from an input stream.
+ * @param in Input stream containing the CNF formula in DIMACS format. The stream is expected
+ *           to contain a header line with the keyword "cnf" followed by the number of literals
+ *           and clauses, and then the clauses themselves.
  */
 void SATSolverBrute::initialize(std::istream &in) {
     while (!in.eof()) {
@@ -39,12 +33,9 @@ void SATSolverBrute::initialize(std::istream &in) {
     }
 }
 
-/*
- *SAT-solver using bruteforce algorithm
- *sequential
- *formula is pointer to formula-array
- *numc is number of clauses and numl is number of literals (dimensions of array)
- *return 1 if satisfiable, 0 if not
+/**
+ * Solver using brute force algorithm
+ * @return if its true or false
  */
 bool SATSolverBrute::solve() {
     //create array for assignment of variables and set all of them to false
@@ -84,10 +75,10 @@ bool SATSolverBrute::solve() {
     return false;
 }
 
-/*
- *Checks if binary number in binnum is at its maximum
- *binnum array used to store a binary number
- *len is length of array
+/**
+ * Solver using brute force algorithm
+ * @param binnum assignment vector, len length of vector
+ * @return true, if binnum vector is filled with 1, else false
  */
 int SATSolverBrute::Is_Max(const std::vector<bool>& binnum, int len) {
     for(int i = 0; i < len; i++){
