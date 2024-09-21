@@ -64,29 +64,29 @@ int SATSolverDPP::DP_Procedure(){
     if(formula.empty())
         return 1;
     for(unsigned long c = 0; c < formula.size(); c++){
-        if(formula.at(c).empty())
+        if(formula[c].empty())
             return 0;
     }
 
     //DP-Procedure
 
     int choosen_clause = std::min((int)formula.size()-1, world_rank);
-    int lit = formula.at(choosen_clause).at(0);
+    int lit = formula[choosen_clause][0];
 
     unsigned long original_size = formula.size();
     //add new clauses
     for(unsigned long c = 0; c < original_size; c++){
-        if(Contains(formula.at(c), lit)){
+        if(Contains(formula[c], lit)){
             for(unsigned long k = 0; k < original_size; k++){
-                if(Contains(formula.at(k), lit * -1)){
+                if(Contains(formula[k], lit * -1)){
                     std::vector<int> v;
-                    for(unsigned long l = 0; l < formula.at(c).size(); l++){
-                        if(formula.at(c).at(l) != lit && formula.at(c).at(l) != lit * -1)
-                            v.push_back(formula.at(c).at(l));
+                    for(unsigned long l = 0; l < formula[c].size(); l++){
+                        if(formula[c][l] != lit && formula[c][l] != lit * -1)
+                            v.push_back(formula[c][l]);
                     }
-                    for(unsigned long l = 0; l < formula.at(k).size(); l++){
-                        if(formula.at(k).at(l) != lit && formula.at(k).at(l) != lit * -1 && !Contains(v, formula.at(k).at(l)))
-                            v.push_back(formula.at(k).at(l));
+                    for(unsigned long l = 0; l < formula[k].size(); l++){
+                        if(formula[k][l] != lit && formula[k][l] != lit * -1 && !Contains(v, formula[k][l]))
+                            v.push_back(formula[k][l]);
                     }
                     formula.push_back(v);
                 }
@@ -95,7 +95,7 @@ int SATSolverDPP::DP_Procedure(){
     }
     //delete old clauses
     for(unsigned long c = 0; c < original_size; c++){
-        if(Contains(formula.at(c), lit) || Contains(formula.at(c), lit * -1)){
+        if(Contains(formula[c], lit) || Contains(formula[c], lit * -1)){
             formula.erase(formula.begin() + c);
             original_size--;
             c--;
@@ -116,19 +116,19 @@ void SATSolverDPP::Unit_Propagation(){
     int lit;
     for(unsigned long c = 0; c < formula.size(); c++){
         lit = 0;
-        if(formula.at(c).size() == 1){
-            lit = formula.at(c).at(0);
+        if(formula[c].size() == 1){
+            lit = formula[c][0];
         }
         for(unsigned long k = 0; k < formula.size() && lit; k++){
-            if(Contains(formula.at(k), lit)){
+            if(Contains(formula[k], lit)){
                 formula.erase(formula.begin() + k);
                 c--;
                 k--;
             }
-            else if(Contains(formula.at(k), lit * -1)){
-                for(unsigned long l = 0; l < formula.at(k).size(); l++){
-                    if(formula.at(k).at(l) == lit * -1){
-                        formula.at(k).erase(formula.at(k).begin() + l);
+            else if(Contains(formula[k], lit * -1)){
+                for(unsigned long l = 0; l < formula[k].size(); l++){
+                    if(formula[k][l] == lit * -1){
+                        formula[k].erase(formula[k].begin() + l);
                         break;
                     }
                 }
@@ -146,9 +146,9 @@ void SATSolverDPP::Eliminate_Not_CNF(){
 
     for(unsigned long c = 0, control; c < formula.size(); c++){
         control = 0;
-        for(unsigned long l = 0; !control && l < formula.at(c).size(); l++){
-            for(unsigned long i = l + 1; i < formula.at(c).size(); i++){
-                if(formula.at(c).at(l) == formula.at(c).at(i) * -1){
+        for(unsigned long l = 0; !control && l < formula[c].size(); l++){
+            for(unsigned long i = l + 1; i < formula[c].size(); i++){
+                if(formula[c][l] == formula[c][i] * -1){
                     formula.erase(formula.begin() + c);
                     control = 1;
                     c--;
@@ -173,16 +173,16 @@ void SATSolverDPP::Pure_Lit_Elim(){
         pos_check = 0;
         neg_check = 0;
         for(unsigned long c = 0; c < formula.size(); c++){
-            if(Contains(formula.at(c), l + 1))
+            if(Contains(formula[c], l + 1))
                 pos_check = 1;
-            if(Contains(formula.at(c), (l + 1) * -1))
+            if(Contains(formula[c], (l + 1) * -1))
                 neg_check = 1;
             if(neg_check && pos_check)
                 break;
         }
         if((pos_check && !neg_check) || (!pos_check && neg_check)){
             for(unsigned long c = 0; c < formula.size(); c++){
-                if(Contains(formula.at(c), l + 1) || Contains(formula.at(c), (l + 1) * -1)){
+                if(Contains(formula[c], l + 1) || Contains(formula[c], (l + 1) * -1)){
                     formula.erase(formula.begin() + c);
                     c--;
                 }
@@ -199,7 +199,7 @@ void SATSolverDPP::Pure_Lit_Elim(){
  */
 int SATSolverDPP::Contains(std::vector<int>& v, int i){
     for(unsigned long j = 0; j < v.size(); j++){
-        if(v.at(j) == i)
+        if(v[j] == i)
             return 1;
     }
     return 0;
