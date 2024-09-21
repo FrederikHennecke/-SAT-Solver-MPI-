@@ -1,0 +1,613 @@
+================================================================================
+JobID = 1907246
+User = hpctraining10, Account = scc_users
+Partition = medium, Nodelist = amp057
+================================================================================
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-01000.cnf
+1
+elapsed time in s: 0.00843937
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0100.cnf
+1
+elapsed time in s: 0.0247777
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0101.cnf
+1
+elapsed time in s: 0.0269309
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0102.cnf
+1
+elapsed time in s: 0.031766
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0103.cnf
+1
+elapsed time in s: 0.117652
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0104.cnf
+1
+elapsed time in s: 0.0541414
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0105.cnf
+1
+elapsed time in s: 0.0895096
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0106.cnf
+1
+elapsed time in s: 0.053924
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0107.cnf
+1
+elapsed time in s: 0.0233535
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0108.cnf
+1
+elapsed time in s: 0.041233
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0109.cnf
+1
+elapsed time in s: 0.0918546
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-010.cnf
+1
+elapsed time in s: 0.0285547
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0110.cnf
+1
+elapsed time in s: 0.0328999
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0111.cnf
+1
+elapsed time in s: 0.0438337
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0112.cnf
+1
+elapsed time in s: 0.0259422
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0113.cnf
+1
+elapsed time in s: 0.012902
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0114.cnf
+1
+elapsed time in s: 0.0928542
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0115.cnf
+1
+elapsed time in s: 0.0408497
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0116.cnf
+1
+elapsed time in s: 0.0342836
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0117.cnf
+1
+elapsed time in s: 0.0530658
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0118.cnf
+1
+elapsed time in s: 0.0345788
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0119.cnf
+1
+elapsed time in s: 0.0488125
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-011.cnf
+1
+elapsed time in s: 0.0334037
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0120.cnf
+1
+elapsed time in s: 0.0478002
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf20//uf20-0121.cnf
+1
+elapsed time in s: 0.0220498
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-01000.cnf
+1
+elapsed time in s: 0.138232
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0100.cnf
+1
+elapsed time in s: 0.533161
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0101.cnf
+1
+elapsed time in s: 0.130454
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0102.cnf
+1
+elapsed time in s: 0.244793
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0103.cnf
+1
+elapsed time in s: 1.42629
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0104.cnf
+1
+elapsed time in s: 0.327199
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0105.cnf
+1
+elapsed time in s: 0.833679
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0106.cnf
+1
+elapsed time in s: 4.4906
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0107.cnf
+1
+elapsed time in s: 2.42914
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0108.cnf
+1
+elapsed time in s: 0.0943273
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0109.cnf
+1
+elapsed time in s: 1.16695
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-010.cnf
+1
+elapsed time in s: 0.804121
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0110.cnf
+1
+elapsed time in s: 1.92921
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0111.cnf
+1
+elapsed time in s: 0.0875408
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0112.cnf
+1
+elapsed time in s: 1.54905
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0113.cnf
+1
+elapsed time in s: 0.569894
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0114.cnf
+1
+elapsed time in s: 1.63776
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0115.cnf
+1
+elapsed time in s: 0.0618559
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0116.cnf
+1
+elapsed time in s: 0.803889
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0117.cnf
+1
+elapsed time in s: 0.127903
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0118.cnf
+1
+elapsed time in s: 1.42315
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0119.cnf
+1
+elapsed time in s: 0.980323
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-011.cnf
+1
+elapsed time in s: 0.592422
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0120.cnf
+1
+elapsed time in s: 1.14129
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf50//uf50-0121.cnf
+1
+elapsed time in s: 0.777884
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-0100.cnf
+1
+elapsed time in s: 29.5835
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-010.cnf
+1
+elapsed time in s: 1.07898
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-011.cnf
+1
+elapsed time in s: 9.58611
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-012.cnf
+1
+elapsed time in s: 16.5427
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-013.cnf
+1
+elapsed time in s: 59.1382
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-014.cnf
+1
+elapsed time in s: 31.984
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-015.cnf
+1
+elapsed time in s: 1.7865
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-016.cnf
+1
+elapsed time in s: 15.7895
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-017.cnf
+1
+elapsed time in s: 2.59055
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-018.cnf
+1
+elapsed time in s: 0.320714
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-019.cnf
+1
+elapsed time in s: 20.9992
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-01.cnf
+1
+elapsed time in s: 0.299816
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-020.cnf
+1
+elapsed time in s: 25.5882
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-021.cnf
+1
+elapsed time in s: 58.4309
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-022.cnf
+1
+elapsed time in s: 1.13189
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-023.cnf
+1
+elapsed time in s: 23.8304
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-024.cnf
+1
+elapsed time in s: 11.8004
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-025.cnf
+1
+elapsed time in s: 2.15209
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-026.cnf
+1
+elapsed time in s: 73.2573
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-027.cnf
+1
+elapsed time in s: 2.0228
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-028.cnf
+1
+elapsed time in s: 50.9093
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-029.cnf
+1
+elapsed time in s: 6.67959
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-02.cnf
+1
+elapsed time in s: 5.2542
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-030.cnf
+1
+elapsed time in s: 1.48439
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf75//uf75-031.cnf
+1
+elapsed time in s: 1.14543
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-01000.cnf
+1
+elapsed time in s: 117.587
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0100.cnf
+1
+elapsed time in s: 221.512
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0101.cnf
+1
+elapsed time in s: 189.315
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0102.cnf
+1
+elapsed time in s: 50.0459
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0103.cnf
+1
+elapsed time in s: 179.814
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0104.cnf
+1
+elapsed time in s: 295.929
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0105.cnf
+1
+elapsed time in s: 40.3217
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0106.cnf
+1
+elapsed time in s: 243.26
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0107.cnf
+1
+elapsed time in s: 681.993
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0108.cnf
+1
+elapsed time in s: 383.552
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0109.cnf
+1
+elapsed time in s: 67.6209
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-010.cnf
+1
+elapsed time in s: 2.1239
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0110.cnf
+1
+elapsed time in s: 60.138
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0111.cnf
+1
+elapsed time in s: 657.861
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0112.cnf
+1
+elapsed time in s: 32.3458
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0113.cnf
+1
+elapsed time in s: 1054.99
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0114.cnf
+1
+elapsed time in s: 1440.66
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0115.cnf
+1
+elapsed time in s: 1021.73
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0116.cnf
+1
+elapsed time in s: 419.323
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0117.cnf
+1
+elapsed time in s: 32.9609
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0118.cnf
+1
+elapsed time in s: 389.898
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0119.cnf
+1
+elapsed time in s: 1.80795
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-011.cnf
+1
+elapsed time in s: 100.938
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0120.cnf
+1
+elapsed time in s: 44.5799
+mpirun -N 1 -n 1 ./SATMPI -a dpll -f ../test/uf100//uf100-0121.cnf
+1
+elapsed time in s: 1099.25
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-01000.cnf
+1
+elapsed time in s: 0.0048948
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0100.cnf
+1
+elapsed time in s: 0.000977264
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0101.cnf
+1
+elapsed time in s: 0.00488824
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0102.cnf
+1
+elapsed time in s: 0.0013185
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0103.cnf
+1
+elapsed time in s: 0.00114339
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0104.cnf
+1
+elapsed time in s: 0.00118349
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0105.cnf
+1
+elapsed time in s: 0.00109163
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0106.cnf
+1
+elapsed time in s: 0.00157634
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0107.cnf
+1
+elapsed time in s: 0.00128093
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0108.cnf
+1
+elapsed time in s: 0.0018146
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0109.cnf
+1
+elapsed time in s: 0.00211184
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-010.cnf
+1
+elapsed time in s: 0.00109362
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0110.cnf
+1
+elapsed time in s: 0.00102167
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0111.cnf
+1
+elapsed time in s: 0.00126545
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0112.cnf
+1
+elapsed time in s: 0.00112255
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0113.cnf
+1
+elapsed time in s: 0.00127696
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0114.cnf
+1
+elapsed time in s: 0.000952943
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0115.cnf
+1
+elapsed time in s: 0.00188287
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0116.cnf
+1
+elapsed time in s: 0.00171348
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0117.cnf
+1
+elapsed time in s: 0.00150247
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0118.cnf
+1
+elapsed time in s: 0.00128125
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0119.cnf
+1
+elapsed time in s: 0.00172191
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-011.cnf
+1
+elapsed time in s: 0.00105827
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0120.cnf
+1
+elapsed time in s: 0.00196957
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf20//uf20-0121.cnf
+1
+elapsed time in s: 0.0118483
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-01000.cnf
+1
+elapsed time in s: 0.0085409
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0100.cnf
+1
+elapsed time in s: 0.0349347
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0101.cnf
+1
+elapsed time in s: 0.01604
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0102.cnf
+1
+elapsed time in s: 0.00761573
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0103.cnf
+1
+elapsed time in s: 0.00745039
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0104.cnf
+1
+elapsed time in s: 0.0238474
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0105.cnf
+1
+elapsed time in s: 0.00810027
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0106.cnf
+1
+elapsed time in s: 0.00938137
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0107.cnf
+1
+elapsed time in s: 0.0165681
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0108.cnf
+1
+elapsed time in s: 0.0226327
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0109.cnf
+1
+elapsed time in s: 0.00804694
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-010.cnf
+1
+elapsed time in s: 0.066899
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0110.cnf
+1
+elapsed time in s: 0.0158972
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0111.cnf
+1
+elapsed time in s: 0.011746
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0112.cnf
+1
+elapsed time in s: 0.0394738
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0113.cnf
+1
+elapsed time in s: 0.00271737
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0114.cnf
+1
+elapsed time in s: 0.00392653
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0115.cnf
+1
+elapsed time in s: 0.00790421
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0116.cnf
+1
+elapsed time in s: 0.00279891
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0117.cnf
+1
+elapsed time in s: 0.00590266
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0118.cnf
+1
+elapsed time in s: 0.0228969
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0119.cnf
+1
+elapsed time in s: 0.00479285
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-011.cnf
+1
+elapsed time in s: 0.022899
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0120.cnf
+1
+elapsed time in s: 0.0384821
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf50//uf50-0121.cnf
+1
+elapsed time in s: 0.0261568
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-0100.cnf
+1
+elapsed time in s: 0.0363269
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-010.cnf
+1
+elapsed time in s: 0.0249362
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-011.cnf
+1
+elapsed time in s: 0.0575137
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-012.cnf
+1
+elapsed time in s: 0.139913
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-013.cnf
+1
+elapsed time in s: 0.00945915
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-014.cnf
+1
+elapsed time in s: 0.131707
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-015.cnf
+1
+elapsed time in s: 0.185874
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-016.cnf
+1
+elapsed time in s: 0.0663582
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-017.cnf
+1
+elapsed time in s: 0.00758373
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-018.cnf
+1
+elapsed time in s: 0.0155253
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-019.cnf
+1
+elapsed time in s: 0.424867
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-01.cnf
+1
+elapsed time in s: 0.0318632
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-020.cnf
+1
+elapsed time in s: 0.303817
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-021.cnf
+1
+elapsed time in s: 0.139086
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-022.cnf
+1
+elapsed time in s: 0.0132441
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-023.cnf
+1
+elapsed time in s: 0.0149454
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-024.cnf
+1
+elapsed time in s: 0.56699
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-025.cnf
+1
+elapsed time in s: 0.00482994
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-026.cnf
+1
+elapsed time in s: 0.49333
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-027.cnf
+1
+elapsed time in s: 0.132141
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-028.cnf
+1
+elapsed time in s: 0.057897
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-029.cnf
+1
+elapsed time in s: 0.0100549
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-02.cnf
+1
+elapsed time in s: 0.0128569
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-030.cnf
+1
+elapsed time in s: 0.414825
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf75//uf75-031.cnf
+1
+elapsed time in s: 0.159923
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-01000.cnf
+1
+elapsed time in s: 0.185856
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0100.cnf
+1
+elapsed time in s: 0.0654709
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0101.cnf
+1
+elapsed time in s: 0.104125
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0102.cnf
+1
+elapsed time in s: 0.0898241
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0103.cnf
+1
+elapsed time in s: 2.30588
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0104.cnf
+1
+elapsed time in s: 0.788833
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0105.cnf
+1
+elapsed time in s: 0.0168684
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0106.cnf
+1
+elapsed time in s: 0.207812
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0107.cnf
+1
+elapsed time in s: 0.0503957
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0108.cnf
+1
+elapsed time in s: 1.4256
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0109.cnf
+1
+elapsed time in s: 1.00386
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-010.cnf
+1
+elapsed time in s: 0.0121815
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0110.cnf
+1
+elapsed time in s: 1.18697
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0111.cnf
+1
+elapsed time in s: 0.0400666
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0112.cnf
+1
+elapsed time in s: 0.307312
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0113.cnf
+1
+elapsed time in s: 15.5563
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0114.cnf
+1
+elapsed time in s: 0.425723
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0115.cnf
+1
+elapsed time in s: 0.137041
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0116.cnf
+1
+elapsed time in s: 0.13285
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0117.cnf
+1
+elapsed time in s: 0.557652
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0118.cnf
+1
+elapsed time in s: 0.0573497
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0119.cnf
+1
+elapsed time in s: 0.0294287
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-011.cnf
+1
+elapsed time in s: 0.0838661
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0120.cnf
+1
+elapsed time in s: 0.357221
+mpirun -N 1 -n 1 ./SATMPI -a cdcl -f ../test/uf100//uf100-0121.cnf
+1
+elapsed time in s: 0.185417
+============ Job Information ===================================================
+Submitted: 2024-09-21T11:43:34
+Started: 2024-09-21T11:44:16
+Ended: 2024-09-21T14:28:58
+Elapsed: 165 min, Limit: 2880 min, Difference: 2715 min
+CPUs: 1, Nodes: 1
+Estimated Consumption: 5.50 core-hours
+================================================================================
