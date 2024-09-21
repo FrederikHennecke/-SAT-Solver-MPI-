@@ -1,9 +1,11 @@
-//
-// Created by Frederik on 09.06.2024.
-//
-
 #include "DP.h"
 
+/**
+ * Initializes the SAT solver with a CNF (Conjunctive Normal Form) formula from an input stream.
+ * @param in Input stream containing the CNF formula in DIMACS format. The stream is expected
+ *           to contain a header line with the keyword "cnf" followed by the number of literals
+ *           and clauses, and then the clauses themselves.
+ */
 void SATSolverDP::initialize(std::istream &in) {
     while (!in.eof()) {
         std::string s;
@@ -34,13 +36,9 @@ void SATSolverDP::initialize(std::istream &in) {
 
 
 
-
-/*
- *SAT-solver using the Davis-Putnam-algorithm
- *sequential
- *formula is vector of vectors containing the clauses of formula
- *numl is number of variables of formula
- *return 1 if satisfiable, 0 if not
+/**
+ * Solver using the DP algorithm
+ * @return if its true or false
  */
 int SATSolverDP::DP_Procedure(){
 
@@ -92,9 +90,8 @@ int SATSolverDP::DP_Procedure(){
 
 
 
-/*
- *checks for unit-clauses, if found, sets variable to true/false and propagates
- *formula is vector of vectors containing the clauses of formula
+/**
+ * checks for unit clauses and eliminates occurences of unit clause
  */
 void SATSolverDP::Unit_Propagation(){
 
@@ -122,10 +119,8 @@ void SATSolverDP::Unit_Propagation(){
     }
 }
 
-
-
-/*eliminates each clause not in CNF
- *formula is vector of vectors containing the clauses of formula
+/**
+ * eliminates clauses not in proper CNF
  */
 void SATSolverDP::Eliminate_Not_CNF(){
 
@@ -145,12 +140,8 @@ void SATSolverDP::Eliminate_Not_CNF(){
     return;
 }
 
-
-
-/*
- *checks for pure literals and remove all clauses containing it
- *formula is vector of vectors containing the clauses of formula
- *numl is number of variables of formula
+/**
+ * eliminates pure literals
  */
 void SATSolverDP::Pure_Lit_Elim(){
 
@@ -176,11 +167,10 @@ void SATSolverDP::Pure_Lit_Elim(){
     }
 }
 
-
-
-/*
- *checks, if vector (clause) contains i
- *returns 1 if vector contains i, else 0
+/**
+ * checks, if vector contains integer
+ * @param v vector, i integer
+ * @return true, if i is in v, else false
  */
 int SATSolverDP::Contains(std::vector<int>& v, int i){
     for(unsigned long j = 0; j < v.size(); j++){
@@ -190,7 +180,9 @@ int SATSolverDP::Contains(std::vector<int>& v, int i){
     return 0;
 }
 
-
+/**
+ * starts the DP procedure
+ */
 bool SATSolverDP::solve() {
     return DP_Procedure();
 }
