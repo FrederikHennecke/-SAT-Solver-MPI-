@@ -12,5 +12,6 @@
 #include "../src/algorithms/Paral/pBrute.h"
 #include "../src/algorithms/Paral/pDPLL.h"
 #include "../src/algorithms/Paral/pDP.h"
+#include "../src/algorithms/Paral/pCDCL.h"
 #include <fstream>
 #endif //SATMPI_UNITTEST_H

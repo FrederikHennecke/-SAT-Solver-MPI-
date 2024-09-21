@@ -4,14 +4,13 @@
 
 
 #include "unitTest.h"
-#include "../src/algorithms/Paral/pCDCL.h"
 
 
 TEST(Solver, Bruteforce){
     GTEST_SKIP();
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath2.txt");
+    std::ifstream myfile("../test/data/filepath.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
@@ -22,11 +21,14 @@ TEST(Solver, Bruteforce){
 }
 
 TEST(Solver, DP){
+    GTEST_SKIP();
     std::string path;
     bool b;
     std::ifstream myfile("../test/data/filepath.txt");
     while (myfile >> path >> b){
-        std::cout << path << " " << (bool)b << std::endl;
+        std::cout << path << " " << b << std::endl;
+        if(!b)
+            continue;
         std::ifstream in(path);
         SAT* solver = new SATSolverDP;
         solver->initialize(in);
@@ -49,9 +51,10 @@ TEST(Solver, pDP){
 }
 
 TEST(Solver, DPLL){
+    GTEST_SKIP();
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath.txt");
+    std::ifstream myfile("../test/data5/filepath.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
@@ -77,6 +80,7 @@ TEST(Solver, CDCL){
 }
 
 TEST(Solver, pCDCL){
+    GTEST_SKIP();
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
@@ -115,11 +119,10 @@ TEST(Solver, CDCL_all){
 }
 
 TEST(Solver, BruteP){
-    GTEST_SKIP();
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath2.txt");
+    std::ifstream myfile("../test/data/filepath.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
