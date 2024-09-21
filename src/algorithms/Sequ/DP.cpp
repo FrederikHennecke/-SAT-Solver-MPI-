@@ -181,7 +181,8 @@ int SATSolverDP::Contains(std::vector<int>& v, int i){
 }
 
 /**
- * starts the DP procedure
+ * starts the DPLL procedure
+ * @return if its true or false
  */
 bool SATSolverDP::solve() {
     return DP_Procedure();
