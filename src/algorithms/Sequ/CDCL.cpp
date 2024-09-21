@@ -1,5 +1,11 @@
 #include "CDCL.h"
 
+/**
+ * Initializes the SAT solver with a CNF (Conjunctive Normal Form) formula from an input stream.
+ * @param in Input stream containing the CNF formula in DIMACS format. The stream is expected
+ *           to contain a header line with the keyword "cnf" followed by the number of literals
+ *           and clauses, and then the clauses themselves.
+ */
 void SATSolverCDCL::initialize(std::istream &in) {
     while (!in.eof()) {
         std::string s;
@@ -33,6 +39,10 @@ void SATSolverCDCL::initialize(std::istream &in) {
     conflict_limit = luby_base * generateLuby();
 }
 
+/**
+ * Solver
+ * @return if its true or false
+ */
 bool SATSolverCDCL::solve(){
     return Procedure() != -1;
 }
