@@ -1,9 +1,11 @@
-//
-// Created by Frederik on 09.06.2024.
-//
-
 #include "pDP.h"
 
+/**
+ * Initializes the SAT solver with a CNF (Conjunctive Normal Form) formula from an input stream.
+ * @param in Input stream containing the CNF formula in DIMACS format. The stream is expected
+ *           to contain a header line with the keyword "cnf" followed by the number of literals
+ *           and clauses, and then the clauses themselves.
+ */
 void SATSolverDPP::initialize(std::istream &in) {
     MPI_Comm_size(MPI_COMM_WORLD, &world_size);
     MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
@@ -37,15 +39,9 @@ void SATSolverDPP::initialize(std::istream &in) {
     MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
 }
 
-
-
-
-/*
- *SAT-solver using the Davis-Putnam-algorithm
- *sequential
- *formula is vector of vectors containing the clauses of formula
- *numl is number of variables of formula
- *return 1 if satisfiable, 0 if not
+/**
+ * Solver using the DP algorithm
+ * @return if its true or false
  */
 int SATSolverDPP::DP_Procedure(){
 
@@ -105,11 +101,8 @@ int SATSolverDPP::DP_Procedure(){
     return DP_Procedure();
 }
 
-
-
-/*
- *checks for unit-clauses, if found, sets variable to true/false and propagates
- *formula is vector of vectors containing the clauses of formula
+/**
+ * checks for unit clauses and eliminates occurences of unit clause
  */
 void SATSolverDPP::Unit_Propagation(){
 
@@ -137,10 +130,8 @@ void SATSolverDPP::Unit_Propagation(){
     }
 }
 
-
-
-/*eliminates each clause not in CNF
- *formula is vector of vectors containing the clauses of formula
+/**
+ * eliminates clauses not in proper CNF
  */
 void SATSolverDPP::Eliminate_Not_CNF(){
 
@@ -160,12 +151,8 @@ void SATSolverDPP::Eliminate_Not_CNF(){
     return;
 }
 
-
-
-/*
- *checks for pure literals and remove all clauses containing it
- *formula is vector of vectors containing the clauses of formula
- *numl is number of variables of formula
+/**
+ * eliminates pure literals
  */
 void SATSolverDPP::Pure_Lit_Elim(){
 
@@ -191,11 +178,10 @@ void SATSolverDPP::Pure_Lit_Elim(){
     }
 }
 
-
-
-/*
- *checks, if vector (clause) contains i
- *returns 1 if vector contains i, else 0
+/**
+ * checks, if vector contains integer
+ * @param v vector, i integer
+ * @return true, if i is in v, else false
  */
 int SATSolverDPP::Contains(std::vector<int>& v, int i){
     for(unsigned long j = 0; j < v.size(); j++){
@@ -205,7 +191,10 @@ int SATSolverDPP::Contains(std::vector<int>& v, int i){
     return 0;
 }
 
-
+/**
+ * starts the DPLL procedure and syncronizes solutions
+ * @return if its true or false
+ */
 bool SATSolverDPP::solve() {
     int tmp = DP_Procedure();
     for(int i = 0; i < world_size && tmp; i++) {
