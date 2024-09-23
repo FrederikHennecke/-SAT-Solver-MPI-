@@ -113,8 +113,6 @@ void SATSolverDPLL::Assignment_Check(std::vector<std::vector<short>>& formula, s
     return;
 }
 
-
-
 /**
  * checks for unit clauses and eliminates occurences of unit clause
  * @param formula vector, assignment vector of variables
@@ -154,10 +152,8 @@ void SATSolverDPLL::Unit_Propagation(std::vector<std::vector<short>>& formula, s
     return;
 }
 
-
-
 /**
- * eliminates clauses not in proper CNF
+ * eliminates pure literals
  * @param formula vector, assignment vector of variables
  */
 void SATSolverDPLL::Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std::vector<short>& assignment){
@@ -197,8 +193,6 @@ void SATSolverDPLL::Pure_Lit_Elim(std::vector<std::vector<short>>& formula, std:
     }
     return;
 }
-
-
 
 /**
  * checks, if vector contains integer
