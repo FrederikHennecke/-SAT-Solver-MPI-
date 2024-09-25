@@ -40,7 +40,7 @@ void SATSolverCDCLP::initialize(std::istream &in) {
 
 bool SATSolverCDCLP::solve(){
     int tmp = Procedure();
-    for(int i = 0; i < world_size && tmp; i++) {
+    for(int i = 0; i < world_size; i++) {
         if(i != world_rank) {
             // Sending stop signal to all the other processes
             MPI_Isend(&tmp, 1, MPI_INT, i, 0, MPI_COMM_WORLD, &recv_request);
@@ -51,12 +51,12 @@ bool SATSolverCDCLP::solve(){
     int global_sum = 0;
     MPI_Reduce(&tmp, &global_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
 
-    return global_sum;
+    return (global_sum > 0);
 }
 
 int SATSolverCDCLP::Procedure(){
     if(Unit_Propagation()==-1){
-        return 0;
+        return -1;
     }
 
 
@@ -70,7 +70,7 @@ int SATSolverCDCLP::Procedure(){
     while(!all_vars_assigned()) {
         MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
         if (flag) {
-            return flag;
+            return stopSignal;
         }
 
         int variable = VSIDS_decide();
@@ -89,7 +89,7 @@ int SATSolverCDCLP::Procedure(){
             std::tie(jump_status, var) = Backjump(Imp_count);
 
             if (jump_status == -1)
-                return 0;
+                return -1;
             assignment.push_back(var);
 
             Restart();
