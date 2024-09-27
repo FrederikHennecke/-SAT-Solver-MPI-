@@ -76,9 +76,9 @@ bool SATSolverBrute::solve() {
 }
 
 /**
- * Solver using brute force algorithm
- * @param binnum assignment vector, len length of vector
- * @return true, if binnum vector is filled with 1, else false
+ * checks if assignment vector is at maxc
+ * @param assignmentvector binnum
+ * @return if its at max or not
  */
 int SATSolverBrute::Is_Max(const std::vector<bool>& binnum, int len) {
     for(int i = 0; i < len; i++){
