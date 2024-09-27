@@ -16,12 +16,16 @@ private:
     bool isfinished{};
 
     std::vector<std::vector<int>> formula;
+    int flag{};
+    MPI_Request request{}, recv_request{};
+    int stopSignal{};
 
 
 public:
     SATSolverBruteP() = default;
     void initialize(std::istream &in) override;
     bool solve() override;
+    bool procedure();
     static int Is_Max(const std::vector<bool>& binnum, int len);
     bool mpi(std::vector<bool> binnum);
 };
