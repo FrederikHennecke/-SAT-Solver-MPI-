@@ -1,18 +1,12 @@
-//
-// Created by Frederik on 15.06.2024.
-//
-
 #include <stdexcept>
 #include "pBrute.h"
 #include <algorithm>
-/*
- *Author: Pascal Brockmann
- *Date: 09.06.2024
- *initiator-function for a SAT-solver bruteforce algorithm
- *initiates the brute-force-procedure
- *formula is pointer to formula-array
- *numc is number of clauses, numl is number of literals (dimensions of array)
- *return 1 if satisfiable, 0 if not
+
+/**
+ * Initializes the SAT solver with a CNF (Conjunctive Normal Form) formula from an input stream.
+ * @param in Input stream containing the CNF formula in DIMACS format. The stream is expected
+ *           to contain a header line with the keyword "cnf" followed by the number of literals
+ *           and clauses, and then the clauses themselves.
  */
 void SATSolverBruteP::initialize(std::istream &in) {
     MPI_Comm_size(MPI_COMM_WORLD, &world_size);
@@ -48,6 +42,10 @@ void SATSolverBruteP::initialize(std::istream &in) {
     MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
 }
 
+/**
+ * Synconizes results of all processes and starts BF-procedure
+ * @return if its true or false
+ */
 bool SATSolverBruteP::solve() {
     bool tmp = procedure();
     for(int i = 0; i < world_size && tmp; i++) {
@@ -64,15 +62,12 @@ bool SATSolverBruteP::solve() {
     return (bool) global_sum;
 }
 
-/*
- *SAT-solver using bruteforce algorithm
- *sequential
- *formula is pointer to formula-array
- *numc is number of clauses and numl is number of literals (dimensions of array)
- *return 1 if satisfiable, 0 if not
+/**
+ * Gerenate assignment vector, assign searchspace for each process, 
+ * @return if its true or false
  */
 bool SATSolverBruteP::procedure() {
-    //create array for assignment of variables and set all of them to false
+    //create array for assignment of variables and set all of them to false, call function mpi, increase assignment vector by 1
     std::vector<bool> binnum = std::vector<bool>(numl, false);
     
     //check every binary number from 0 to 2^numl - 1, if it satisfies the formula
@@ -111,10 +106,10 @@ bool SATSolverBruteP::procedure() {
     return (bool) false;
 }
 
-/*
- *Checks if binary number in binnum is at its maximum
- *binnum array used to store a binary number
- *len is length of array
+/**
+ * checks if assignment vector is at maxc
+ * @param assignmentvector binnum
+ * @return if its at max or not
  */
 int SATSolverBruteP::Is_Max(const std::vector<bool>& binnum, int len) {
     for(int i = 0; i < len; i++){
@@ -124,7 +119,12 @@ int SATSolverBruteP::Is_Max(const std::vector<bool>& binnum, int len) {
     return 1;
 }
 
-bool SATSolverBruteP::mpi(std::vector<bool> binnum){
+/**
+ * checks for assignment vector binnum, if formula is satisfied or not
+ * @param assignmentvector binnum
+ * @return if its true or false
+ */
+bool SATSolverBruteP::mpi(std::vector<bool>& binnum){
     int control = 1;
     int satcheck = 0;
         //check, if binnum is at max
