@@ -78,8 +78,6 @@ bool SATSolverBruteP::procedure() {
     //check every binary number from 0 to 2^numl - 1, if it satisfies the formula
     unsigned long long n = pow(2, numl); // 65536
     unsigned long long partition = n/world_size; // 16384
-
-    bool solution_found = false; // Shared among threads
     
     unsigned long long tmp = world_rank*partition; // 0, 16384, 32768, 49152
     for(int i = 0;tmp!=0; i++){
@@ -88,50 +86,29 @@ bool SATSolverBruteP::procedure() {
         binnum[i] = b;
     }
 
-    #pragma omp parallel shared(solution_found)
-    {
-        // Each thread will have its own local copy of the binary number array
-        std::vector<bool> binnum(numl, false);
-        unsigned long long local_control;
-        unsigned long long start_control = world_rank * partition; // Start of the partition
-        unsigned long long end_control = start_control + partition; // End of the partition
+    for(unsigned long long control = world_rank*partition; control <= world_rank*partition+partition; control++){
+         // Check for stop signal
+         
+        MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
+        if (flag) {
+            return true;
+        }
 
+        if(mpi(binnum)){
+            return true;
+        }
 
-        // Distribute workload among threads using OpenMP
-        #pragma omp for schedule(static) nowait
-        for (local_control = start_control; local_control <= end_control; local_control++) {
-            if (solution_found) {
-                // If a solution is found by any thread, exit the loop early
-                continue;
+        //increase binnum by 1
+        for(int i = 0; control && i < numl; i++){
+            if(binnum[i] == 0){
+                binnum[i] = true;
+                break;
             }
-
-            // Check for stop signal from MPI
-            MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
-            if (flag) {
-                #pragma omp atomic write
-                solution_found = true; // Signal all threads to stop
-                continue;
-            }
-
-            // Convert local_control (binary number) to binnum array
-            unsigned long long tmp = local_control;
-            for (int i = 0; tmp != 0 && i < numl; i++) {
-                binnum[i] = tmp & 1;
-                tmp = tmp >> 1;
-            }
-
-            // Check if the current binary assignment satisfies the formula
-            if (mpi(binnum)) {
-                #pragma omp critical
-                {
-                    // Mark solution as found (thread-safe)
-                    solution_found = true;
-                }
-                continue;
-            }
+            if(binnum[i] == 1)
+                binnum[i] = false;
         }
     }
-    return solution_found;
+    return (bool) false;
 }
 
 /*

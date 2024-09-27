@@ -7,6 +7,5 @@
 
 #include "../../algorithms.h"
 #include "mpi.h"
-#include <omp.h>
 
 #endif //SATMPI_ALGOS_H
