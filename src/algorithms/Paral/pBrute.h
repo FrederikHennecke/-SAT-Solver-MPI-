@@ -27,7 +27,7 @@ public:
     bool solve() override;
     bool procedure();
     static int Is_Max(const std::vector<bool>& binnum, int len);
-    bool mpi(std::vector<bool> binnum);
+    bool mpi(std::vector<bool> &binnum);
 };
 
 
