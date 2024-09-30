@@ -6,6 +6,7 @@
 #include <random>
 #include <chrono>
 #include <map>
+#include <array>
 #pragma once
 
 class SAT{

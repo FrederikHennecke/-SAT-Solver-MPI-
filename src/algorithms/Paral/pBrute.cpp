@@ -39,7 +39,7 @@ void SATSolverBruteP::initialize(std::istream &in) {
         }
     }
 
-    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
+    MPI_Irecv(&received_message, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
 }
 
 /**
@@ -84,8 +84,8 @@ bool SATSolverBruteP::procedure() {
     for(unsigned long long control = world_rank*partition; control <= world_rank*partition+partition; control++){
          // Check for stop signal
          
-        MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
-        if (flag) {
+        MPI_Test(&request, &message_received, MPI_STATUS_IGNORE);
+        if (message_received) {
             return true;
         }
 

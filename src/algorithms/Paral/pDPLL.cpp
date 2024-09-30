@@ -42,7 +42,7 @@ void SATSolverDPLLP::initialize(std::istream &in) {
     }while(tmp!=0);
 
 	// Nonblocking receive
-    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
+    MPI_Irecv(&received_message, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
 }
 
 /**
@@ -71,9 +71,9 @@ bool SATSolverDPLLP::solve(){
  */
 int SATSolverDPLLP::DPLL_Procedure(std::vector<std::vector<short>> formula, std::vector<short> assignment){
 
-	MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
-    if (flag) {
-        return flag;
+	MPI_Test(&request, &message_received, MPI_STATUS_IGNORE);
+    if (message_received) {
+        return received_message;
     }
 	
 	Assignment_Check(formula, assignment);

@@ -11,7 +11,7 @@ private:
     int conflict_int{};
     std::vector<std::vector<int>> formula;
     std::vector<int> assignment;
-    std::vector<int> back;
+    std::vector<int> start_assignments;
     std::vector<int> decision;
     std::map<int, double> counter;
 
@@ -34,7 +34,7 @@ public:
 
     int bcp(int literal);
 
-    void VSIDS_init();
+    void VSIDS_initialize();
 
     int VSIDS_decide();
 
@@ -52,13 +52,13 @@ public:
 
     void Restart();
 
-    std::tuple<std::tuple<int, int>, std::tuple<int, int>> check_status(const std::vector<int> &clause, int A, int B);
+    std::array<int, 4> check_status(const std::vector<int> &clause, int A, int B);
 
     std::vector<int> two_watch_propogate(int variable);
 
     std::pair<int,int> Backjump(int &Imp_count);
 
-    int add_learned_clause_to(std::vector<int> Learned_c);
+    int add_learned_clause_to(std::vector<int> &Learned_c);
 
     int generateLuby();
 

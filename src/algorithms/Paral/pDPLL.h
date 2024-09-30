@@ -17,9 +17,9 @@ private:
     std::vector<std::vector<short>> _formula;
     std::vector<short> _assignment;
 
-    int flag{};
+    int message_received{};
     MPI_Request request{}, recv_request{};
-    int stopSignal{};
+    int received_message{};
 
 public:
     SATSolverDPLLP() = default;

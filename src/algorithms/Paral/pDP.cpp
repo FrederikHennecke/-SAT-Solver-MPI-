@@ -36,7 +36,7 @@ void SATSolverDPP::initialize(std::istream &in) {
     assignment = std::vector<int>(numl, 0);
 
     // Nonblocking receive
-    MPI_Irecv(&stopSignal, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
+    MPI_Irecv(&received_message, 1, MPI_INT, MPI_ANY_SOURCE, 0, MPI_COMM_WORLD, &request);
 }
 
 /**
@@ -45,9 +45,9 @@ void SATSolverDPP::initialize(std::istream &in) {
  */
 int SATSolverDPP::DP_Procedure(){
 
-    MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
-    if (flag) {
-        return flag;
+    MPI_Test(&request, &message_received, MPI_STATUS_IGNORE);
+    if (message_received) {
+        return received_message;
     }
 
     Unit_Propagation();

@@ -18,9 +18,9 @@ private:
     std::vector<int>res_list;
     std::vector<int> assignment;
 
-    int flag{};
+    int message_received{};
     MPI_Request request{}, recv_request{};
-    int stopSignal{};
+    int received_message{};
 
 public:
     SATSolverDPP() = default;

@@ -16,9 +16,9 @@ private:
     bool isfinished{};
 
     std::vector<std::vector<int>> formula;
-    int flag{};
+    int message_received{};
     MPI_Request request{}, recv_request{};
-    int stopSignal{};
+    int received_message{};
 
 
 public:
