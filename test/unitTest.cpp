@@ -51,7 +51,7 @@ TEST(Solver, pDP){
 TEST(Solver, DPLL){
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath.txt");
+    std::ifstream myfile("../test/data/filepath2.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
@@ -65,7 +65,7 @@ TEST(Solver, DPLL){
 TEST(Solver, CDCL){
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath.txt");
+    std::ifstream myfile("../test/data/filepath2.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
@@ -79,7 +79,7 @@ TEST(Solver, pCDCL){
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath.txt");
+    std::ifstream myfile("../test/data/filepath2.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
@@ -110,7 +110,7 @@ TEST(Solver, DPLLP){
     MPI_Init(nullptr, nullptr);
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data/filepath.txt");
+    std::ifstream myfile("../test/data/filepath2.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);
