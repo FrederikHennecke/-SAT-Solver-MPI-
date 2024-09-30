@@ -1,6 +1,4 @@
-#include <stdexcept>
 #include "pBrute.h"
-#include <algorithm>
 
 /**
  * Initializes the SAT solver with a CNF (Conjunctive Normal Form) formula from an input stream.

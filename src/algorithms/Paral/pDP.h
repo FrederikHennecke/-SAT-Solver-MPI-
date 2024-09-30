@@ -1,7 +1,3 @@
-//
-// Created by Frederik on 09.06.2024.
-//
-
 #ifndef SATMPI_DPP_H
 #define SATMPI_DPP_H
 

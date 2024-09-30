@@ -1,7 +1,3 @@
-//
-// Created by Frederik on 27.05.2024.
-//
-
 #ifndef SATMPI_BRUTEFORCE_H
 #define SATMPI_BRUTEFORCE_H
 

@@ -51,7 +51,7 @@ TEST(Solver, pDP){
 TEST(Solver, DPLL){
     std::string path;
     bool b;
-    std::ifstream myfile("../test/data5/filepath.txt");
+    std::ifstream myfile("../test/data/filepath.txt");
     while (myfile >> path >> b){
         std::cout << path << " " << (bool)b << std::endl;
         std::ifstream in(path);

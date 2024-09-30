@@ -1,7 +1,3 @@
-//
-// Created by Frederik on 15.06.2024.
-//
-
 #ifndef SATMPI_PBRUTE_H
 #define SATMPI_PBRUTE_H
 
